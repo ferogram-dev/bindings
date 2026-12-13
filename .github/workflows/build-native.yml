@@ -1,0 +1,165 @@
+name: build-native
+
+# Run by hand with a ferogram commit hash. Publishes native-vX.Y.Z and opens the update PR.
+# Set CREATE_PR_TOKEN to a personal token if ci.yml should run on that PR.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "ferogram commit hash, tag or branch to build"
+        required: true
+
+env:
+  CORE_REPO: ankit-chaubey/ferogram
+  CARGO_TERM_COLOR: always
+  FEATURES: full
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.experimental || false }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu,  tool: zigbuild, zig_target: "x86_64-unknown-linux-gnu.2.17" }
+          - { os: ubuntu-latest, target: aarch64-unknown-linux-gnu, tool: zigbuild, zig_target: "aarch64-unknown-linux-gnu.2.17" }
+          # musl needs dynamic linking of the C runtime to produce a shared library
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-musl,  tool: zigbuild, zig_target: "x86_64-unknown-linux-musl",  rustflags: "-C target-feature=-crt-static", experimental: true }
+          - { os: ubuntu-latest, target: aarch64-unknown-linux-musl, tool: zigbuild, zig_target: "aarch64-unknown-linux-musl", rustflags: "-C target-feature=-crt-static", experimental: true }
+          - { os: ubuntu-latest, target: aarch64-linux-android,   tool: ndk, abi: arm64-v8a }
+          - { os: ubuntu-latest, target: armv7-linux-androideabi, tool: ndk, abi: armeabi-v7a }
+          - { os: ubuntu-latest, target: x86_64-linux-android,    tool: ndk, abi: x86_64 }
+          - { os: macos-latest, target: aarch64-apple-darwin, tool: native }
+          - { os: macos-latest, target: x86_64-apple-darwin,  tool: native }
+          # iOS cannot build shared libraries, so these ship the static library only
+          - { os: macos-latest, target: aarch64-apple-ios,     tool: static, experimental: true }
+          - { os: macos-latest, target: aarch64-apple-ios-sim, tool: static, experimental: true }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc,  tool: native }
+          - { os: windows-latest, target: aarch64-pc-windows-msvc, tool: native }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ env.CORE_REPO }}
+          ref: ${{ inputs.ref }}
+          path: core
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "${{ matrix.target }}" }
+      - uses: Swatinem/rust-cache@v2
+        with: { key: "${{ matrix.target }}", workspaces: core }
+
+      - name: Install zig + cargo-zigbuild
+        if: matrix.tool == 'zigbuild'
+        run: |
+          pip install ziglang
+          cargo install cargo-zigbuild --locked
+      - name: Install cargo-ndk
+        if: matrix.tool == 'ndk'
+        run: cargo install cargo-ndk --locked
+
+      - name: Build (native)
+        if: matrix.tool == 'native'
+        working-directory: core
+        run: cargo build -p ferogram-ffi --profile dist --target ${{ matrix.target }} --features ${{ env.FEATURES }}
+      - name: Build (static library only)
+        if: matrix.tool == 'static'
+        working-directory: core
+        run: cargo rustc -p ferogram-ffi --crate-type staticlib --profile dist --target ${{ matrix.target }} --features ${{ env.FEATURES }}
+      - name: Build (zigbuild)
+        if: matrix.tool == 'zigbuild'
+        working-directory: core
+        env:
+          RUSTFLAGS: ${{ matrix.rustflags }}
+        run: cargo zigbuild -p ferogram-ffi --profile dist --target ${{ matrix.zig_target }} --features ${{ env.FEATURES }}
+      - name: Build (android)
+        if: matrix.tool == 'ndk'
+        working-directory: core
+        run: cargo ndk -t ${{ matrix.abi }} build -p ferogram-ffi --profile dist --features ${{ env.FEATURES }}
+
+      - name: Package
+        shell: bash
+        run: bash scripts/package_native.sh core ${{ matrix.target }} dist dist-out
+
+      - name: Check the header against the library
+        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        run: python3 core/ferogram-ffi/scripts/check_abi.py core/target/${{ matrix.target }}/dist/libferogram_ffi.so
+
+      - name: Export the schema
+        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        run: |
+          ver="$(grep -m1 '^version' core/Cargo.toml | sed 's/.*"\(.*\)".*/\1/')"
+          python3 core/ferogram-ffi/scripts/export_schema.py \
+            core/target/${{ matrix.target }}/dist/libferogram_ffi.so "dist-out/ferogram-ffi-$ver-schema.json"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ferogram-ffi-${{ matrix.target }}
+          path: |
+            dist-out/*.tar.gz
+            dist-out/*.zip
+            dist-out/*.json
+
+  publish:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions: { contents: write, pull-requests: write }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ env.CORE_REPO }}
+          ref: ${{ inputs.ref }}
+          path: core
+      - uses: actions/setup-go@v6
+        with: { go-version: "1.22", cache: false }
+      - uses: actions/download-artifact@v8
+        with: { path: artifacts, merge-multiple: true }
+      - name: Add the header and checksums
+        run: |
+          cp core/ferogram-ffi/include/ferogram.h artifacts/ferogram.h
+          cp core/ferogram-ffi/docs/abi.md artifacts/abi.md
+          cd artifacts && sha256sum * > SHA256SUMS.txt && ls -l
+      - name: Name the release
+        run: |
+          version="$(grep -m1 '^version' core/Cargo.toml | sed 's/.*"\(.*\)".*/\1/')"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "CORE_SHA=$(git -C core rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Summarize
+        run: scripts/native_summary.sh artifacts "$VERSION" "$CORE_SHA" | tee "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: softprops/action-gh-release@v3
+        with:
+          tag_name: native-v${{ env.VERSION }}
+          name: Native libraries ${{ env.VERSION }}
+          body_path: ${{ runner.temp }}/summary.md
+          files: artifacts/*
+      - name: Move NATIVE_VERSION and regenerate
+        run: |
+          echo "$VERSION" > NATIVE_VERSION
+          scripts/fetch_native.sh
+          scripts/sync.sh
+          python3 scripts/check_native.py "$(scripts/host_lib.sh)"
+          scripts/check_generated.sh
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.CREATE_PR_TOKEN || github.token }}
+          branch: native-${{ env.VERSION }}
+          add-paths: |
+            NATIVE_VERSION
+            include
+            docs
+            schema
+            python
+            kotlin
+            java
+            go
+            node
+            cpp
+          commit-message: "Update to ferogram-ffi ${{ env.VERSION }}"
+          title: "Update to ferogram-ffi ${{ env.VERSION }}"
+          body: |
+            New `NATIVE_VERSION` (`${{ env.VERSION }}`, built from ferogram commit `${{ env.CORE_SHA }}`),
+            header copies, `schema/schema.json`, and every generated API regenerated from it. Review the
+            diff of `schema/schema.json` to see what changed in the Telegram layer.

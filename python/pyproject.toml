@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=70.1", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ferogram-ffi"
+version = "0.6.8"
+description = "Telegram MTProto client for Python, powered by the ferogram Rust library"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT OR Apache-2.0" }
+keywords = ["telegram", "mtproto", "bot", "userbot"]
+
+[tool.setuptools]
+packages = ["ferogram_ffi"]
+
+[tool.setuptools.package-data]
+ferogram_ffi = ["_lib/*", "py.typed"]

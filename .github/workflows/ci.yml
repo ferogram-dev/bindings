@@ -1,0 +1,122 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with: { go-version: "1.22", cache: false }
+      - name: Generated files and header copies match schema/schema.json
+        run: scripts/check_generated.sh
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - name: Native library
+        run: |
+          scripts/fetch_native.sh
+          lib="$(scripts/host_lib.sh)"
+          python3 scripts/check_native.py "$lib"
+          echo "FEROGRAM_LIB=$lib" >> "$GITHUB_ENV"
+      - run: python -m unittest discover -s tests
+        working-directory: python
+      - name: Wheel installs and loads without FEROGRAM_LIB
+        run: |
+          pip install build wheel "setuptools>=70.1"
+          scripts/build_wheels.sh
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install python/dist/*manylinux2014_x86_64.whl
+          env -u FEROGRAM_LIB /tmp/venv/bin/python -c "from ferogram_ffi import Client; print(Client(1, 'h').call('tl_info'))"
+
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with: { go-version: "1.22", cache: false }
+      - name: Native library
+        run: |
+          scripts/fetch_native.sh
+          lib="$(scripts/host_lib.sh)"
+          python3 scripts/check_native.py "$lib"
+          echo "CGO_LDFLAGS=-L$(dirname "$lib")" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$(dirname "$lib")" >> "$GITHUB_ENV"
+      - working-directory: go
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go test -race -count=1 ./...
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - name: Native library
+        run: |
+          scripts/fetch_native.sh
+          lib="$(scripts/host_lib.sh)"
+          python3 scripts/check_native.py "$lib"
+          echo "FEROGRAM_LIB=$lib" >> "$GITHUB_ENV"
+      - working-directory: node
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          npm run check:examples
+          node --test dist/test/offline.test.js
+
+  jvm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Native library, bundled into the jar
+        run: |
+          scripts/fetch_native.sh
+          python3 scripts/check_native.py "$(scripts/host_lib.sh)"
+          kotlin/scripts/bundle_natives.sh native
+      - name: Kotlin
+        working-directory: kotlin
+        run: gradle build --no-daemon
+      - name: Java
+        working-directory: java
+        run: gradle check --no-daemon
+
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Native library
+        run: |
+          scripts/fetch_native.sh
+          lib="$(scripts/host_lib.sh)"
+          python3 scripts/check_native.py "$lib"
+          echo "LIB_DIR=$(dirname "$lib")" >> "$GITHUB_ENV"
+      - name: Build and test with GCC (sanitizers) and Clang
+        run: |
+          for cxx in g++ clang++; do
+            cmake -S cpp -B build-$cxx -DCMAKE_CXX_COMPILER=$cxx -DFEROGRAM_LIB_DIR="$LIB_DIR" \
+              -DFEROGRAM_BUILD_TESTS=ON -DFEROGRAM_BUILD_EXAMPLES=ON \
+              -DCMAKE_CXX_FLAGS="-Wall -Wextra -fsanitize=address,undefined"
+            cmake --build build-$cxx
+            ASAN_OPTIONS=detect_leaks=0 ctest --test-dir build-$cxx --output-on-failure
+          done

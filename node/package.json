@@ -1,0 +1,36 @@
+{
+  "name": "ferogram-ffi",
+  "version": "0.6.8",
+  "description": "Telegram MTProto client for Node.js and TypeScript, powered by the ferogram Rust library",
+  "license": "MIT OR Apache-2.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/test",
+    "native",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "npm run build && node --test dist/test/offline.test.js",
+    "check:examples": "tsc -p tsconfig.examples.json"
+  },
+  "dependencies": {
+    "koffi": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.4.0"
+  },
+  "keywords": [
+    "telegram",
+    "mtproto",
+    "bot",
+    "userbot",
+    "ferogram"
+  ]
+}

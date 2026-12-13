@@ -1,0 +1,7 @@
+# Generated from schema/schema.json: collapse in diffs and leave out of language statistics.
+schema/schema.json              linguist-generated=true
+python/ferogram_ffi/_api.py     linguist-generated=true
+kotlin/src/main/kotlin/ferogram/Api.kt linguist-generated=true
+go/api_gen.go                   linguist-generated=true
+node/src/api.ts                 linguist-generated=true
+cpp/include/ferogram/api.hpp    linguist-generated=true

@@ -1,0 +1,10 @@
+native/
+node_modules/
+dist/
+build/
+__pycache__/
+*.egg-info/
+*.tgz
+.gradle/
+/core/
+/artifacts/

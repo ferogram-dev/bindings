@@ -1,0 +1,5 @@
+dist/
+build/
+*.egg-info/
+__pycache__/
+ferogram_ffi/_lib/
