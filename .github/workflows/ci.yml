@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-go@v6
         with: { go-version: "1.22", cache: false }
       - name: Generated files and header copies match schema/schema.json
-        run: scripts/check_generated.sh
+        run: bash scripts/check_generated.sh
 
   python:
     runs-on: ubuntu-latest
@@ -30,8 +30,8 @@ jobs:
         with: { python-version: "3.12" }
       - name: Native library
         run: |
-          scripts/fetch_native.sh
-          lib="$(scripts/host_lib.sh)"
+          bash scripts/fetch_native.sh
+          lib="$(bash scripts/host_lib.sh)"
           python3 scripts/check_native.py "$lib"
           echo "FEROGRAM_LIB=$lib" >> "$GITHUB_ENV"
       - run: python -m unittest discover -s tests
@@ -39,7 +39,7 @@ jobs:
       - name: Wheel installs and loads without FEROGRAM_LIB
         run: |
           pip install build wheel "setuptools>=70.1"
-          scripts/build_wheels.sh
+          bash scripts/build_wheels.sh
           python -m venv /tmp/venv
           /tmp/venv/bin/pip install python/dist/*manylinux2014_x86_64.whl
           env -u FEROGRAM_LIB /tmp/venv/bin/python -c "from ferogram_ffi import Client; print(Client(1, 'h').call('tl_info'))"
@@ -52,8 +52,8 @@ jobs:
         with: { go-version: "1.22", cache: false }
       - name: Native library
         run: |
-          scripts/fetch_native.sh
-          lib="$(scripts/host_lib.sh)"
+          bash scripts/fetch_native.sh
+          lib="$(bash scripts/host_lib.sh)"
           python3 scripts/check_native.py "$lib"
           echo "CGO_LDFLAGS=-L$(dirname "$lib")" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=$(dirname "$lib")" >> "$GITHUB_ENV"
@@ -71,8 +71,8 @@ jobs:
         with: { node-version: 22 }
       - name: Native library
         run: |
-          scripts/fetch_native.sh
-          lib="$(scripts/host_lib.sh)"
+          bash scripts/fetch_native.sh
+          lib="$(bash scripts/host_lib.sh)"
           python3 scripts/check_native.py "$lib"
           echo "FEROGRAM_LIB=$lib" >> "$GITHUB_ENV"
       - working-directory: node
@@ -91,9 +91,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
       - name: Native library, bundled into the jar
         run: |
-          scripts/fetch_native.sh
-          python3 scripts/check_native.py "$(scripts/host_lib.sh)"
-          kotlin/scripts/bundle_natives.sh native
+          bash scripts/fetch_native.sh
+          python3 scripts/check_native.py "$(bash scripts/host_lib.sh)"
+          bash kotlin/scripts/bundle_natives.sh native
       - name: Kotlin
         working-directory: kotlin
         run: gradle build --no-daemon
@@ -107,8 +107,8 @@ jobs:
       - uses: actions/checkout@v6
       - name: Native library
         run: |
-          scripts/fetch_native.sh
-          lib="$(scripts/host_lib.sh)"
+          bash scripts/fetch_native.sh
+          lib="$(bash scripts/host_lib.sh)"
           python3 scripts/check_native.py "$lib"
           echo "LIB_DIR=$(dirname "$lib")" >> "$GITHUB_ENV"
       - name: Build and test with GCC (sanitizers) and Clang

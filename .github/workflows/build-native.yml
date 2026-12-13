@@ -128,7 +128,7 @@ jobs:
           echo "VERSION=$version" >> "$GITHUB_ENV"
           echo "CORE_SHA=$(git -C core rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Summarize
-        run: scripts/native_summary.sh artifacts "$VERSION" "$CORE_SHA" | tee "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+        run: bash scripts/native_summary.sh artifacts "$VERSION" "$CORE_SHA" | tee "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: native-v${{ env.VERSION }}
@@ -138,10 +138,10 @@ jobs:
       - name: Move NATIVE_VERSION and regenerate
         run: |
           echo "$VERSION" > NATIVE_VERSION
-          scripts/fetch_native.sh
-          scripts/sync.sh
-          python3 scripts/check_native.py "$(scripts/host_lib.sh)"
-          scripts/check_generated.sh
+          bash scripts/fetch_native.sh
+          bash scripts/sync.sh
+          python3 scripts/check_native.py "$(bash scripts/host_lib.sh)"
+          bash scripts/check_generated.sh
       - uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.CREATE_PR_TOKEN || github.token }}

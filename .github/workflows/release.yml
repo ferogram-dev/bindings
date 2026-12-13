@@ -20,22 +20,22 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
       - name: Fetch every platform's library
         run: |
-          scripts/fetch_native.sh
-          python3 scripts/check_native.py "$(scripts/host_lib.sh)"
+          bash scripts/fetch_native.sh
+          python3 scripts/check_native.py "$(bash scripts/host_lib.sh)"
       - name: Python wheels, one per platform
         run: |
           pip install build wheel "setuptools>=70.1"
-          scripts/build_wheels.sh
+          bash scripts/build_wheels.sh
       - name: npm package with every platform inside
         working-directory: node
         run: |
-          scripts/bundle_natives.sh ../native
+          bash scripts/bundle_natives.sh ../native
           npm install --no-audit --no-fund
           npm run build
           npm pack
       - name: Kotlin jar with every platform inside
         run: |
-          kotlin/scripts/bundle_natives.sh native
+          bash kotlin/scripts/bundle_natives.sh native
           cd kotlin && gradle build --no-daemon
       - uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/')
