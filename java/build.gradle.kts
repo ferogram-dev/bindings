@@ -19,6 +19,12 @@ val offlineTests by tasks.registering(JavaExec::class) {
     mainClass.set("SmokeTest")
 }
 
+// The tests are plain programs run by offlineTests, so Gradle's JUnit-style test task has
+// nothing to discover. Gradle 9 fails a build whose test task finds no tests, so switch it off.
+tasks.named("test") {
+    enabled = false
+}
+
 tasks.named("check") {
     dependsOn(offlineTests)
 }
