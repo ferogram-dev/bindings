@@ -741,6 +741,83 @@
    "tl": "account.sentEmailCode#811f854f email_pattern:string length:int = account.SentEmailCode"
   },
   {
+   "id": "7a0a14f5",
+   "kind": "constructor",
+   "name": "account.simBindChallenge",
+   "params": [
+    {
+     "flag": null,
+     "name": "token",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "expires",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": null,
+     "name": "numbers",
+     "optional": false,
+     "type": "Vector<string>"
+    }
+   ],
+   "returns": "account.SimBindChallenge",
+   "tl": "account.simBindChallenge#7a0a14f5 token:string expires:int numbers:Vector<string> = account.SimBindChallenge"
+  },
+  {
+   "id": "0ea80490",
+   "kind": "constructor",
+   "name": "account.simBindState",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "bound",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.1",
+     "name": "primary",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.2",
+     "name": "weak",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.4",
+     "name": "required",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.5",
+     "name": "restricted",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.3",
+     "name": "until_date",
+     "optional": true,
+     "type": "int"
+    }
+   ],
+   "returns": "account.SimBindState",
+   "tl": "account.simBindState#ea80490 flags:# bound:flags.0?true primary:flags.1?true weak:flags.2?true required:flags.4?true restricted:flags.5?true until_date:flags.3?int = account.SimBindState"
+  },
+  {
    "id": "4dba4501",
    "kind": "constructor",
    "name": "account.takeout",
@@ -2001,6 +2078,12 @@
      "type": "true"
     },
     {
+     "flag": "flags.6",
+     "name": "sim_bind_primary",
+     "optional": true,
+     "type": "true"
+    },
+    {
      "flag": null,
      "name": "hash",
      "optional": false,
@@ -2074,7 +2157,7 @@
     }
    ],
    "returns": "Authorization",
-   "tl": "authorization#ad01d61d flags:# current:flags.0?true official_app:flags.1?true password_pending:flags.2?true encrypted_requests_disabled:flags.3?true call_requests_disabled:flags.4?true unconfirmed:flags.5?true hash:long device_model:string platform:string system_version:string api_id:int app_name:string app_version:string date_created:int date_active:int ip:string country:string region:string = Authorization"
+   "tl": "authorization#ad01d61d flags:# current:flags.0?true official_app:flags.1?true password_pending:flags.2?true encrypted_requests_disabled:flags.3?true call_requests_disabled:flags.4?true unconfirmed:flags.5?true sim_bind_primary:flags.6?true hash:long device_model:string platform:string system_version:string api_id:int app_name:string app_version:string date_created:int date_active:int ip:string country:string region:string = Authorization"
   },
   {
    "id": "baa57628",
@@ -11473,7 +11556,7 @@
    "tl": "factCheck#b89bfccf flags:# need_check:flags.0?true country:flags.1?string text:flags.1?TextWithEntities hash:long = FactCheck"
   },
   {
-   "id": "dcf754b9",
+   "id": "b5704d14",
    "kind": "constructor",
    "name": "feed.feedMessages",
    "params": [
@@ -11481,6 +11564,12 @@
      "computed": true,
      "name": "flags",
      "type": "#"
+    },
+    {
+     "flag": null,
+     "name": "settings",
+     "optional": false,
+     "type": "FeedSettings"
     },
     {
      "flag": "flags.0",
@@ -11520,15 +11609,22 @@
     }
    ],
    "returns": "feed.FeedMessages",
-   "tl": "feed.feedMessages#dcf754b9 flags:# max_position:flags.0?FeedPosition min_position:flags.1?FeedPosition read_max_position:flags.2?FeedPosition messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = feed.FeedMessages"
+   "tl": "feed.feedMessages#b5704d14 flags:# settings:FeedSettings max_position:flags.0?FeedPosition min_position:flags.1?FeedPosition read_max_position:flags.2?FeedPosition messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = feed.FeedMessages"
   },
   {
-   "id": "db1a3503",
+   "id": "c7a196e2",
    "kind": "constructor",
    "name": "feed.feedMessagesNotModified",
-   "params": [],
+   "params": [
+    {
+     "flag": null,
+     "name": "settings",
+     "optional": false,
+     "type": "FeedSettings"
+    }
+   ],
    "returns": "feed.FeedMessages",
-   "tl": "feed.feedMessagesNotModified#db1a3503 = feed.FeedMessages"
+   "tl": "feed.feedMessagesNotModified#c7a196e2 settings:FeedSettings = feed.FeedMessages"
   },
   {
    "id": "bea16ebd",
@@ -11567,6 +11663,66 @@
    ],
    "returns": "feed.ForYouFeed",
    "tl": "feed.forYouFeed#bea16ebd flags:# items:Vector<FeedItem> chats:Vector<Chat> users:Vector<User> recommendation_id:flags.0?long = feed.ForYouFeed"
+  },
+  {
+   "id": "b1e5b0c4",
+   "kind": "constructor",
+   "name": "feed.hiddenChannel",
+   "params": [
+    {
+     "flag": null,
+     "name": "peer",
+     "optional": false,
+     "type": "Peer"
+    },
+    {
+     "flag": null,
+     "name": "hidden_at",
+     "optional": false,
+     "type": "int"
+    }
+   ],
+   "returns": "feed.HiddenChannel",
+   "tl": "feed.hiddenChannel#b1e5b0c4 peer:Peer hidden_at:int = feed.HiddenChannel"
+  },
+  {
+   "id": "0a5c48fa",
+   "kind": "constructor",
+   "name": "feed.hiddenChannels",
+   "params": [
+    {
+     "flag": null,
+     "name": "count",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": null,
+     "name": "items",
+     "optional": false,
+     "type": "Vector<feed.HiddenChannel>"
+    },
+    {
+     "flag": null,
+     "name": "chats",
+     "optional": false,
+     "type": "Vector<Chat>"
+    },
+    {
+     "flag": null,
+     "name": "users",
+     "optional": false,
+     "type": "Vector<User>"
+    },
+    {
+     "flag": null,
+     "name": "next_offset",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "feed.HiddenChannels",
+   "tl": "feed.hiddenChannels#a5c48fa count:int items:Vector<feed.HiddenChannel> chats:Vector<Chat> users:Vector<User> next_offset:string = feed.HiddenChannels"
   },
   {
    "id": "ecb62fa0",
@@ -11699,6 +11855,82 @@
    ],
    "returns": "FeedPosition",
    "tl": "feedPosition#5059dc73 date:int peer:Peer id:int = FeedPosition"
+  },
+  {
+   "id": "721251fe",
+   "kind": "constructor",
+   "name": "feedSettings",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "exclude_archive",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.1",
+     "name": "open_added",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.4",
+     "name": "expanded_view",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": null,
+     "name": "filter_ids",
+     "optional": false,
+     "type": "Vector<int>"
+    },
+    {
+     "flag": "flags.2",
+     "name": "for_you_translate_to_lang",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.3",
+     "name": "for_you_do_not_translate_langs",
+     "optional": true,
+     "type": "Vector<string>"
+    }
+   ],
+   "returns": "FeedSettings",
+   "tl": "feedSettings#721251fe flags:# exclude_archive:flags.0?true open_added:flags.1?true expanded_view:flags.4?true filter_ids:Vector<int> for_you_translate_to_lang:flags.2?string for_you_do_not_translate_langs:flags.3?Vector<string> = FeedSettings"
+  },
+  {
+   "id": "13e71cbc",
+   "kind": "constructor",
+   "name": "feedSourcesSettings",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "exclude_archive",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.1",
+     "name": "filter_ids",
+     "optional": true,
+     "type": "Vector<int>"
+    }
+   ],
+   "returns": "FeedSourcesSettings",
+   "tl": "feedSourcesSettings#13e71cbc flags:# exclude_archive:flags.0?true filter_ids:flags.1?Vector<int> = FeedSourcesSettings"
   },
   {
    "id": "f39b035c",
@@ -15629,6 +15861,42 @@
    "tl": "inputFeedEvent#6f89170e peer:InputPeer msg_id:int action:string surface:string flags:# recommendation_id:flags.0?long recommendation_rank:flags.1?int recommendation_role:flags.2?string kind:flags.3?string duration_ms:flags.4?int event_time:flags.5?int random_id:flags.6?long = InputFeedEvent"
   },
   {
+   "id": "86083459",
+   "kind": "constructor",
+   "name": "inputFeedPost",
+   "params": [
+    {
+     "flag": null,
+     "name": "peer",
+     "optional": false,
+     "type": "InputPeer"
+    },
+    {
+     "flag": null,
+     "name": "msg_id",
+     "optional": false,
+     "type": "int"
+    }
+   ],
+   "returns": "InputFeedPost",
+   "tl": "inputFeedPost#86083459 peer:InputPeer msg_id:int = InputFeedPost"
+  },
+  {
+   "id": "ebbccfce",
+   "kind": "constructor",
+   "name": "inputFeedPostText",
+   "params": [
+    {
+     "flag": null,
+     "name": "text",
+     "optional": false,
+     "type": "TextWithEntities"
+    }
+   ],
+   "returns": "InputFeedPost",
+   "tl": "inputFeedPostText#ebbccfce text:TextWithEntities = InputFeedPost"
+  },
+  {
    "id": "f52ff27f",
    "kind": "constructor",
    "name": "inputFile",
@@ -19138,6 +19406,216 @@
    ],
    "returns": "ShareTheme",
    "tl": "inputShareThemeGift#3fb92b5b stargift:InputSavedStarGift = ShareTheme"
+  },
+  {
+   "id": "ca57b6f6",
+   "kind": "constructor",
+   "name": "inputSimBindDiagnosticEvent",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.11",
+     "name": "sim_present",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.12",
+     "name": "sim_changed",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": null,
+     "name": "event_id",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": "flags.14",
+     "name": "correlation_id",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "trigger",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "network",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "client_date",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": "flags.0",
+     "name": "subscriptions",
+     "optional": true,
+     "type": "Vector<InputSimBindDiagnosticSubscription>"
+    },
+    {
+     "flag": "flags.1",
+     "name": "active_subscription_count",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.2",
+     "name": "background_seconds",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.3",
+     "name": "check_duration_ms",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.4",
+     "name": "reason",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.5",
+     "name": "ui_event",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.6",
+     "name": "local_bound_subscription_id",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.7",
+     "name": "code_entry",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.8",
+     "name": "retriever_result",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.15",
+     "name": "retriever_error",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.9",
+     "name": "cached_state_age_seconds",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.10",
+     "name": "last_server_outcome",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.13",
+     "name": "sim",
+     "optional": true,
+     "type": "InputSimInfo"
+    }
+   ],
+   "returns": "InputSimBindDiagnosticEvent",
+   "tl": "inputSimBindDiagnosticEvent#ca57b6f6 flags:# sim_present:flags.11?true sim_changed:flags.12?true event_id:string correlation_id:flags.14?string trigger:string network:string client_date:int subscriptions:flags.0?Vector<InputSimBindDiagnosticSubscription> active_subscription_count:flags.1?int background_seconds:flags.2?int check_duration_ms:flags.3?int reason:flags.4?string ui_event:flags.5?string local_bound_subscription_id:flags.6?int code_entry:flags.7?string retriever_result:flags.8?string retriever_error:flags.15?string cached_state_age_seconds:flags.9?int last_server_outcome:flags.10?string sim:flags.13?InputSimInfo = InputSimBindDiagnosticEvent"
+  },
+  {
+   "id": "24ece61c",
+   "kind": "constructor",
+   "name": "inputSimBindDiagnosticSubscription",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": null,
+     "name": "subscription_id",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": "flags.0",
+     "name": "slot_index",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.1",
+     "name": "sim_state",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.2",
+     "name": "home_mcc_mnc",
+     "optional": true,
+     "type": "string"
+    }
+   ],
+   "returns": "InputSimBindDiagnosticSubscription",
+   "tl": "inputSimBindDiagnosticSubscription#24ece61c flags:# subscription_id:int slot_index:flags.0?int sim_state:flags.1?int home_mcc_mnc:flags.2?string = InputSimBindDiagnosticSubscription"
+  },
+  {
+   "id": "aa73cfff",
+   "kind": "constructor",
+   "name": "inputSimInfo",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.1",
+     "name": "ambiguous",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.0",
+     "name": "subscription_id",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.2",
+     "name": "carrier",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.3",
+     "name": "ios_token",
+     "optional": true,
+     "type": "string"
+    }
+   ],
+   "returns": "InputSimInfo",
+   "tl": "inputSimInfo#aa73cfff flags:# ambiguous:flags.1?true subscription_id:flags.0?int carrier:flags.2?string ios_token:flags.3?string = InputSimInfo"
   },
   {
    "id": "1cc6e91f",
@@ -44737,6 +45215,21 @@
    "tl": "updateFolderPeers#19360dc0 folder_peers:Vector<FolderPeer> pts:int pts_count:int = Update"
   },
   {
+   "id": "b61725ae",
+   "kind": "constructor",
+   "name": "updateForYouSettings",
+   "params": [
+    {
+     "flag": null,
+     "name": "settings",
+     "optional": false,
+     "type": "FeedSettings"
+    }
+   ],
+   "returns": "Update",
+   "tl": "updateForYouSettings#b61725ae settings:FeedSettings = Update"
+  },
+  {
    "id": "871fb939",
    "kind": "constructor",
    "name": "updateGeoLiveViewed",
@@ -47052,6 +47545,21 @@
    ],
    "returns": "Updates",
    "tl": "updateShortSentMessage#9015e101 flags:# out:flags.1?true id:int pts:int pts_count:int date:int media:flags.9?MessageMedia entities:flags.7?Vector<MessageEntity> ttl_period:flags.25?int = Updates"
+  },
+  {
+   "id": "c5adbac5",
+   "kind": "constructor",
+   "name": "updateSimBindState",
+   "params": [
+    {
+     "flag": null,
+     "name": "state",
+     "optional": false,
+     "type": "account.SimBindState"
+    }
+   ],
+   "returns": "Update",
+   "tl": "updateSimBindState#c5adbac5 state:account.SimBindState = Update"
   },
   {
    "id": "f16269d4",
@@ -51793,6 +52301,53 @@
    "tl": "account.confirmPhone#5f2178c3 phone_code_hash:string phone_code:string = Bool"
   },
   {
+   "id": "6dbb3e3e",
+   "kind": "function",
+   "name": "account.confirmSimBind",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": null,
+     "name": "phone_code_hash",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "phone_code",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": "flags.0",
+     "name": "sim",
+     "optional": true,
+     "type": "InputSimInfo"
+    }
+   ],
+   "returns": "Updates",
+   "tl": "account.confirmSimBind#6dbb3e3e flags:# phone_code_hash:string phone_code:string sim:flags.0?InputSimInfo = Updates"
+  },
+  {
+   "id": "f5e5a683",
+   "kind": "function",
+   "name": "account.confirmSimBindOutbound",
+   "params": [
+    {
+     "flag": null,
+     "name": "token",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "Updates",
+   "tl": "account.confirmSimBindOutbound#f5e5a683 token:string = Updates"
+  },
+  {
    "id": "8851e68e",
    "kind": "function",
    "name": "account.createBusinessChatLink",
@@ -52441,6 +52996,14 @@
    "tl": "account.getSecureValue#73665bc2 types:Vector<SecureValueType> = Vector<SecureValue>"
   },
   {
+   "id": "4e8a6aad",
+   "kind": "function",
+   "name": "account.getSimBindState",
+   "params": [],
+   "returns": "Updates",
+   "tl": "account.getSimBindState#4e8a6aad = Updates"
+  },
+  {
    "id": "3a5869ec",
    "kind": "function",
    "name": "account.getTheme",
@@ -52860,6 +53423,76 @@
    ],
    "returns": "Bool",
    "tl": "account.reportProfilePhoto#fa8cc6f5 peer:InputPeer photo_id:InputPhoto reason:ReportReason message:string = Bool"
+  },
+  {
+   "id": "012573e2",
+   "kind": "function",
+   "name": "account.reportSimBindDiagnostics",
+   "params": [
+    {
+     "flag": null,
+     "name": "events",
+     "optional": false,
+     "type": "Vector<InputSimBindDiagnosticEvent>"
+    }
+   ],
+   "returns": "Updates",
+   "tl": "account.reportSimBindDiagnostics#12573e2 events:Vector<InputSimBindDiagnosticEvent> = Updates"
+  },
+  {
+   "id": "03e968b8",
+   "kind": "function",
+   "name": "account.reportSimState",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "sim_present",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.1",
+     "name": "sim_changed",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.2",
+     "name": "sim",
+     "optional": true,
+     "type": "InputSimInfo"
+    }
+   ],
+   "returns": "Updates",
+   "tl": "account.reportSimState#3e968b8 flags:# sim_present:flags.0?true sim_changed:flags.1?true sim:flags.2?InputSimInfo = Updates"
+  },
+  {
+   "id": "8fc93f87",
+   "kind": "function",
+   "name": "account.requestSimBind",
+   "params": [
+    {
+     "flag": null,
+     "name": "settings",
+     "optional": false,
+     "type": "CodeSettings"
+    }
+   ],
+   "returns": "auth.SentCode",
+   "tl": "account.requestSimBind#8fc93f87 settings:CodeSettings = auth.SentCode"
+  },
+  {
+   "id": "e4c9dede",
+   "kind": "function",
+   "name": "account.requestSimBindOutbound",
+   "params": [],
+   "returns": "account.SimBindChallenge",
+   "tl": "account.requestSimBindOutbound#e4c9dede = account.SimBindChallenge"
   },
   {
    "id": "7a7f2a15",
@@ -59102,7 +59735,7 @@
    "tl": "feed.dislikePost#4d70175c peer:InputPeer msg_id:int = Bool"
   },
   {
-   "id": "7e76d7d3",
+   "id": "9be28f71",
    "kind": "function",
    "name": "feed.getFeed",
    "params": [
@@ -59122,6 +59755,12 @@
      "name": "filter_id",
      "optional": false,
      "type": "int"
+    },
+    {
+     "flag": "flags.4",
+     "name": "settings",
+     "optional": true,
+     "type": "FeedSourcesSettings"
     },
     {
      "flag": "flags.0",
@@ -59161,7 +59800,7 @@
     }
    ],
    "returns": "feed.FeedMessages",
-   "tl": "feed.getFeed#7e76d7d3 flags:# offset_to_max_read:flags.3?true filter_id:int offset_position:flags.0?FeedPosition add_offset:int limit:int max_position:flags.1?FeedPosition min_position:flags.2?FeedPosition hash:long = feed.FeedMessages"
+   "tl": "feed.getFeed#9be28f71 flags:# offset_to_max_read:flags.3?true filter_id:int settings:flags.4?FeedSourcesSettings offset_position:flags.0?FeedPosition add_offset:int limit:int max_position:flags.1?FeedPosition min_position:flags.2?FeedPosition hash:long = feed.FeedMessages"
   },
   {
    "id": "33b8e5eb",
@@ -59196,6 +59835,38 @@
    "tl": "feed.getForYou#33b8e5eb flags:# refresh:flags.1?true query:flags.0?string limit:int = feed.ForYouFeed"
   },
   {
+   "id": "ed7bf82b",
+   "kind": "function",
+   "name": "feed.getHiddenChannels",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "query",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "offset",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "limit",
+     "optional": false,
+     "type": "int"
+    }
+   ],
+   "returns": "feed.HiddenChannels",
+   "tl": "feed.getHiddenChannels#ed7bf82b flags:# query:flags.0?string offset:string limit:int = feed.HiddenChannels"
+  },
+  {
    "id": "ba7a1dba",
    "kind": "function",
    "name": "feed.getInterestCategories",
@@ -59209,6 +59880,14 @@
    ],
    "returns": "feed.InterestCategories",
    "tl": "feed.getInterestCategories#ba7a1dba hash:long = feed.InterestCategories"
+  },
+  {
+   "id": "c840bdc7",
+   "kind": "function",
+   "name": "feed.getSettings",
+   "params": [],
+   "returns": "FeedSettings",
+   "tl": "feed.getSettings#c840bdc7 = FeedSettings"
   },
   {
    "id": "87af16d4",
@@ -59273,6 +59952,68 @@
    "tl": "feed.readFeed#b436c1ff filter_id:int max_position:FeedPosition = Updates"
   },
   {
+   "id": "1e9646f1",
+   "kind": "function",
+   "name": "feed.setChannelHidden",
+   "params": [
+    {
+     "flag": null,
+     "name": "channel",
+     "optional": false,
+     "type": "InputChannel"
+    },
+    {
+     "flag": null,
+     "name": "hidden",
+     "optional": false,
+     "type": "Bool"
+    }
+   ],
+   "returns": "Bool",
+   "tl": "feed.setChannelHidden#1e9646f1 channel:InputChannel hidden:Bool = Bool"
+  },
+  {
+   "id": "d09bf9b7",
+   "kind": "function",
+   "name": "feed.setExpandedView",
+   "params": [
+    {
+     "flag": null,
+     "name": "expanded_view",
+     "optional": false,
+     "type": "Bool"
+    }
+   ],
+   "returns": "FeedSettings",
+   "tl": "feed.setExpandedView#d09bf9b7 expanded_view:Bool = FeedSettings"
+  },
+  {
+   "id": "de270467",
+   "kind": "function",
+   "name": "feed.setForYouSettings",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "translate_to_lang",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.1",
+     "name": "do_not_translate_langs",
+     "optional": true,
+     "type": "Vector<string>"
+    }
+   ],
+   "returns": "FeedSettings",
+   "tl": "feed.setForYouSettings#de270467 flags:# translate_to_lang:flags.0?string do_not_translate_langs:flags.1?Vector<string> = FeedSettings"
+  },
+  {
    "id": "9f2958dc",
    "kind": "function",
    "name": "feed.setInterestCategories",
@@ -59286,6 +60027,42 @@
    ],
    "returns": "Bool",
    "tl": "feed.setInterestCategories#9f2958dc category_ids:Vector<int> = Bool"
+  },
+  {
+   "id": "fc22dbd8",
+   "kind": "function",
+   "name": "feed.setSelectedTab",
+   "params": [
+    {
+     "flag": null,
+     "name": "open_added",
+     "optional": false,
+     "type": "Bool"
+    }
+   ],
+   "returns": "FeedSettings",
+   "tl": "feed.setSelectedTab#fc22dbd8 open_added:Bool = FeedSettings"
+  },
+  {
+   "id": "e6d7795e",
+   "kind": "function",
+   "name": "feed.translatePosts",
+   "params": [
+    {
+     "flag": null,
+     "name": "posts",
+     "optional": false,
+     "type": "Vector<InputFeedPost>"
+    },
+    {
+     "flag": null,
+     "name": "to_lang",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "messages.TranslatedText",
+   "tl": "feed.translatePosts#e6d7795e posts:Vector<InputFeedPost> to_lang:string = messages.TranslatedText"
   },
   {
    "id": "6847d0ab",
@@ -74999,7 +75776,7 @@
    "tl": "wallet.unstake#f46f432c flags:# withdraw_all:flags.0?true amount:long = wallet.StakingPrepared"
   }
  ],
- "layer": 236,
+ "layer": 237,
  "types": {
   "AccountDaysTTL": [
    "accountDaysTTL"
@@ -75487,6 +76264,12 @@
   "FeedPosition": [
    "feedPosition"
   ],
+  "FeedSettings": [
+   "feedSettings"
+  ],
+  "FeedSourcesSettings": [
+   "feedSourcesSettings"
+  ],
   "FileHash": [
    "fileHash"
   ],
@@ -75682,6 +76465,10 @@
   "InputFeedEvent": [
    "inputFeedEvent"
   ],
+  "InputFeedPost": [
+   "inputFeedPost",
+   "inputFeedPostText"
+  ],
   "InputFile": [
    "inputFile",
    "inputFileBig",
@@ -75865,6 +76652,15 @@
   ],
   "InputSecureValue": [
    "inputSecureValue"
+  ],
+  "InputSimBindDiagnosticEvent": [
+   "inputSimBindDiagnosticEvent"
+  ],
+  "InputSimBindDiagnosticSubscription": [
+   "inputSimBindDiagnosticSubscription"
+  ],
+  "InputSimInfo": [
+   "inputSimInfo"
   ],
   "InputSingleMedia": [
    "inputSingleMedia"
@@ -77030,6 +77826,7 @@
    "updateEphemeralBotCallbackQuery",
    "updateFavedStickers",
    "updateFolderPeers",
+   "updateForYouSettings",
    "updateGeoLiveViewed",
    "updateGroupCall",
    "updateGroupCallChainBlocks",
@@ -77106,6 +77903,7 @@
    "updateSentStoryReaction",
    "updateSentWalletTransaction",
    "updateServiceNotification",
+   "updateSimBindState",
    "updateSmsJob",
    "updateStarGiftAuctionState",
    "updateStarGiftAuctionUserState",
@@ -77340,6 +78138,12 @@
   "account.SentEmailCode": [
    "account.sentEmailCode"
   ],
+  "account.SimBindChallenge": [
+   "account.simBindChallenge"
+  ],
+  "account.SimBindState": [
+   "account.simBindState"
+  ],
   "account.Takeout": [
    "account.takeout"
   ],
@@ -77508,6 +78312,12 @@
   ],
   "feed.ForYouFeed": [
    "feed.forYouFeed"
+  ],
+  "feed.HiddenChannel": [
+   "feed.hiddenChannel"
+  ],
+  "feed.HiddenChannels": [
+   "feed.hiddenChannels"
   ],
   "feed.InterestCategories": [
    "feed.interestCategories",

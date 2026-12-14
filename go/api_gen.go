@@ -5,10 +5,10 @@ package ferogram
 import "context"
 
 // Layer is the Telegram API layer of the schema this file was generated from.
-const Layer = 236
+const Layer = 237
 
 // FunctionCount is the number of TL functions wrapped below.
-const FunctionCount = 899
+const FunctionCount = 913
 
 // api holds one field per TL namespace. Client embeds it.
 type api struct {
@@ -183,6 +183,32 @@ type AccountConfirmPhoneParams struct {
 func (a *AccountAPI) ConfirmPhone(ctx context.Context, p AccountConfirmPhoneParams) (bool, error) {
 	var out bool
 	err := a.c.CallInto(ctx, "account.confirmPhone", p, &out)
+	return out, err
+}
+
+// AccountConfirmSimBindParams holds the parameters of account.confirmSimBind.
+type AccountConfirmSimBindParams struct {
+	PhoneCodeHash string `json:"phone_code_hash"`
+	PhoneCode     string `json:"phone_code"`
+	Sim           any    `json:"sim,omitempty"`
+}
+
+// ConfirmSimBind calls account.confirmSimBind and returns Updates.
+func (a *AccountAPI) ConfirmSimBind(ctx context.Context, p AccountConfirmSimBindParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "account.confirmSimBind", p, &out)
+	return out, err
+}
+
+// AccountConfirmSimBindOutboundParams holds the parameters of account.confirmSimBindOutbound.
+type AccountConfirmSimBindOutboundParams struct {
+	Token string `json:"token"`
+}
+
+// ConfirmSimBindOutbound calls account.confirmSimBindOutbound and returns Updates.
+func (a *AccountAPI) ConfirmSimBindOutbound(ctx context.Context, p AccountConfirmSimBindOutboundParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "account.confirmSimBindOutbound", p, &out)
 	return out, err
 }
 
@@ -656,6 +682,13 @@ func (a *AccountAPI) GetSecureValue(ctx context.Context, p AccountGetSecureValue
 	return out, err
 }
 
+// GetSimBindState calls account.getSimBindState and returns Updates.
+func (a *AccountAPI) GetSimBindState(ctx context.Context) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "account.getSimBindState", nil, &out)
+	return out, err
+}
+
 // AccountGetThemeParams holds the parameters of account.getTheme.
 type AccountGetThemeParams struct {
 	Format string `json:"format"`
@@ -884,6 +917,51 @@ type AccountReportProfilePhotoParams struct {
 func (a *AccountAPI) ReportProfilePhoto(ctx context.Context, p AccountReportProfilePhotoParams) (bool, error) {
 	var out bool
 	err := a.c.CallInto(ctx, "account.reportProfilePhoto", p, &out)
+	return out, err
+}
+
+// AccountReportSimBindDiagnosticsParams holds the parameters of account.reportSimBindDiagnostics.
+type AccountReportSimBindDiagnosticsParams struct {
+	Events []any `json:"events"`
+}
+
+// ReportSimBindDiagnostics calls account.reportSimBindDiagnostics and returns Updates.
+func (a *AccountAPI) ReportSimBindDiagnostics(ctx context.Context, p AccountReportSimBindDiagnosticsParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "account.reportSimBindDiagnostics", p, &out)
+	return out, err
+}
+
+// AccountReportSimStateParams holds the parameters of account.reportSimState.
+type AccountReportSimStateParams struct {
+	SimPresent bool `json:"sim_present,omitempty"`
+	SimChanged bool `json:"sim_changed,omitempty"`
+	Sim        any  `json:"sim,omitempty"`
+}
+
+// ReportSimState calls account.reportSimState and returns Updates.
+func (a *AccountAPI) ReportSimState(ctx context.Context, p AccountReportSimStateParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "account.reportSimState", p, &out)
+	return out, err
+}
+
+// AccountRequestSimBindParams holds the parameters of account.requestSimBind.
+type AccountRequestSimBindParams struct {
+	Settings any `json:"settings"`
+}
+
+// RequestSimBind calls account.requestSimBind and returns auth.SentCode.
+func (a *AccountAPI) RequestSimBind(ctx context.Context, p AccountRequestSimBindParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "account.requestSimBind", p, &out)
+	return out, err
+}
+
+// RequestSimBindOutbound calls account.requestSimBindOutbound and returns account.SimBindChallenge.
+func (a *AccountAPI) RequestSimBindOutbound(ctx context.Context) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "account.requestSimBindOutbound", nil, &out)
 	return out, err
 }
 
@@ -4270,6 +4348,7 @@ func (a *FeedAPI) DislikePost(ctx context.Context, p FeedDislikePostParams) (boo
 type FeedGetFeedParams struct {
 	OffsetToMaxRead bool  `json:"offset_to_max_read,omitempty"`
 	FilterID        int32 `json:"filter_id"`
+	Settings        any   `json:"settings,omitempty"`
 	OffsetPosition  any   `json:"offset_position,omitempty"`
 	AddOffset       int32 `json:"add_offset"`
 	Limit           int32 `json:"limit"`
@@ -4299,6 +4378,20 @@ func (a *FeedAPI) GetForYou(ctx context.Context, p FeedGetForYouParams) (Object,
 	return out, err
 }
 
+// FeedGetHiddenChannelsParams holds the parameters of feed.getHiddenChannels.
+type FeedGetHiddenChannelsParams struct {
+	Query  *string `json:"query,omitempty"`
+	Offset string  `json:"offset"`
+	Limit  int32   `json:"limit"`
+}
+
+// GetHiddenChannels calls feed.getHiddenChannels and returns feed.HiddenChannels.
+func (a *FeedAPI) GetHiddenChannels(ctx context.Context, p FeedGetHiddenChannelsParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "feed.getHiddenChannels", p, &out)
+	return out, err
+}
+
 // FeedGetInterestCategoriesParams holds the parameters of feed.getInterestCategories.
 type FeedGetInterestCategoriesParams struct {
 	Hash int64 `json:"hash"`
@@ -4308,6 +4401,13 @@ type FeedGetInterestCategoriesParams struct {
 func (a *FeedAPI) GetInterestCategories(ctx context.Context, p FeedGetInterestCategoriesParams) (Object, error) {
 	var out Object
 	err := a.c.CallInto(ctx, "feed.getInterestCategories", p, &out)
+	return out, err
+}
+
+// GetSettings calls feed.getSettings and returns FeedSettings.
+func (a *FeedAPI) GetSettings(ctx context.Context) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "feed.getSettings", nil, &out)
 	return out, err
 }
 
@@ -4349,6 +4449,44 @@ func (a *FeedAPI) ReadFeed(ctx context.Context, p FeedReadFeedParams) (Object, e
 	return out, err
 }
 
+// FeedSetChannelHiddenParams holds the parameters of feed.setChannelHidden.
+type FeedSetChannelHiddenParams struct {
+	Channel any  `json:"channel"`
+	Hidden  bool `json:"hidden"`
+}
+
+// SetChannelHidden calls feed.setChannelHidden and returns Bool.
+func (a *FeedAPI) SetChannelHidden(ctx context.Context, p FeedSetChannelHiddenParams) (bool, error) {
+	var out bool
+	err := a.c.CallInto(ctx, "feed.setChannelHidden", p, &out)
+	return out, err
+}
+
+// FeedSetExpandedViewParams holds the parameters of feed.setExpandedView.
+type FeedSetExpandedViewParams struct {
+	ExpandedView bool `json:"expanded_view"`
+}
+
+// SetExpandedView calls feed.setExpandedView and returns FeedSettings.
+func (a *FeedAPI) SetExpandedView(ctx context.Context, p FeedSetExpandedViewParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "feed.setExpandedView", p, &out)
+	return out, err
+}
+
+// FeedSetForYouSettingsParams holds the parameters of feed.setForYouSettings.
+type FeedSetForYouSettingsParams struct {
+	TranslateToLang     *string  `json:"translate_to_lang,omitempty"`
+	DoNotTranslateLangs []string `json:"do_not_translate_langs,omitempty"`
+}
+
+// SetForYouSettings calls feed.setForYouSettings and returns FeedSettings.
+func (a *FeedAPI) SetForYouSettings(ctx context.Context, p FeedSetForYouSettingsParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "feed.setForYouSettings", p, &out)
+	return out, err
+}
+
 // FeedSetInterestCategoriesParams holds the parameters of feed.setInterestCategories.
 type FeedSetInterestCategoriesParams struct {
 	CategoryIds []int32 `json:"category_ids"`
@@ -4358,6 +4496,31 @@ type FeedSetInterestCategoriesParams struct {
 func (a *FeedAPI) SetInterestCategories(ctx context.Context, p FeedSetInterestCategoriesParams) (bool, error) {
 	var out bool
 	err := a.c.CallInto(ctx, "feed.setInterestCategories", p, &out)
+	return out, err
+}
+
+// FeedSetSelectedTabParams holds the parameters of feed.setSelectedTab.
+type FeedSetSelectedTabParams struct {
+	OpenAdded bool `json:"open_added"`
+}
+
+// SetSelectedTab calls feed.setSelectedTab and returns FeedSettings.
+func (a *FeedAPI) SetSelectedTab(ctx context.Context, p FeedSetSelectedTabParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "feed.setSelectedTab", p, &out)
+	return out, err
+}
+
+// FeedTranslatePostsParams holds the parameters of feed.translatePosts.
+type FeedTranslatePostsParams struct {
+	Posts  []any  `json:"posts"`
+	ToLang string `json:"to_lang"`
+}
+
+// TranslatePosts calls feed.translatePosts and returns messages.TranslatedText.
+func (a *FeedAPI) TranslatePosts(ctx context.Context, p FeedTranslatePostsParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "feed.translatePosts", p, &out)
 	return out, err
 }
 

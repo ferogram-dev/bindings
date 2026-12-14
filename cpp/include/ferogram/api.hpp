@@ -6,7 +6,7 @@
 namespace ferogram {
 namespace api {
 
-inline constexpr int kLayer = 236;
+inline constexpr int kLayer = 237;
 
 namespace detail {
 inline Json to_json(const Json& v) { return v; }
@@ -62,6 +62,16 @@ struct AccountConfirmPasswordEmailParams {
 struct AccountConfirmPhoneParams {
   std::string phone_code_hash;
   std::string phone_code;
+};
+
+struct AccountConfirmSimBindParams {
+  std::string phone_code_hash;
+  std::string phone_code;
+  std::optional<Json> sim;
+};
+
+struct AccountConfirmSimBindOutboundParams {
+  std::string token;
 };
 
 struct AccountCreateBusinessChatLinkParams {
@@ -277,6 +287,20 @@ struct AccountReportProfilePhotoParams {
   Json photo_id;
   Json reason;
   std::string message;
+};
+
+struct AccountReportSimBindDiagnosticsParams {
+  std::vector<Json> events;
+};
+
+struct AccountReportSimStateParams {
+  std::optional<bool> sim_present;
+  std::optional<bool> sim_changed;
+  std::optional<Json> sim;
+};
+
+struct AccountRequestSimBindParams {
+  Json settings;
 };
 
 struct AccountResetAuthorizationParams {
@@ -611,6 +635,22 @@ class AccountApi {
     return c_.call("account.confirmPhone", a);
   }
 
+  /// account.confirmSimBind -> Updates
+  Json confirm_sim_bind(const AccountConfirmSimBindParams& p) {
+    Json a = Json::object();
+    a.set("phone_code_hash", detail::to_json(p.phone_code_hash));
+    a.set("phone_code", detail::to_json(p.phone_code));
+    if (p.sim) a.set("sim", detail::to_json(*p.sim));
+    return c_.call("account.confirmSimBind", a);
+  }
+
+  /// account.confirmSimBindOutbound -> Updates
+  Json confirm_sim_bind_outbound(const AccountConfirmSimBindOutboundParams& p) {
+    Json a = Json::object();
+    a.set("token", detail::to_json(p.token));
+    return c_.call("account.confirmSimBindOutbound", a);
+  }
+
   /// account.createBusinessChatLink -> BusinessChatLink
   Json create_business_chat_link(const AccountCreateBusinessChatLinkParams& p) {
     Json a = Json::object();
@@ -920,6 +960,12 @@ class AccountApi {
     return c_.call("account.getSecureValue", a);
   }
 
+  /// account.getSimBindState -> Updates
+  Json get_sim_bind_state() {
+    Json a = Json::object();
+    return c_.call("account.getSimBindState", a);
+  }
+
   /// account.getTheme -> Theme
   Json get_theme(const AccountGetThemeParams& p) {
     Json a = Json::object();
@@ -1067,6 +1113,35 @@ class AccountApi {
     a.set("reason", detail::to_json(p.reason));
     a.set("message", detail::to_json(p.message));
     return c_.call("account.reportProfilePhoto", a);
+  }
+
+  /// account.reportSimBindDiagnostics -> Updates
+  Json report_sim_bind_diagnostics(const AccountReportSimBindDiagnosticsParams& p) {
+    Json a = Json::object();
+    a.set("events", detail::to_json(p.events));
+    return c_.call("account.reportSimBindDiagnostics", a);
+  }
+
+  /// account.reportSimState -> Updates
+  Json report_sim_state(const AccountReportSimStateParams& p) {
+    Json a = Json::object();
+    if (p.sim_present) a.set("sim_present", detail::to_json(*p.sim_present));
+    if (p.sim_changed) a.set("sim_changed", detail::to_json(*p.sim_changed));
+    if (p.sim) a.set("sim", detail::to_json(*p.sim));
+    return c_.call("account.reportSimState", a);
+  }
+
+  /// account.requestSimBind -> auth.SentCode
+  Json request_sim_bind(const AccountRequestSimBindParams& p) {
+    Json a = Json::object();
+    a.set("settings", detail::to_json(p.settings));
+    return c_.call("account.requestSimBind", a);
+  }
+
+  /// account.requestSimBindOutbound -> account.SimBindChallenge
+  Json request_sim_bind_outbound() {
+    Json a = Json::object();
+    return c_.call("account.requestSimBindOutbound", a);
   }
 
   /// account.resendPasswordEmail -> Bool
@@ -4333,6 +4408,7 @@ struct FeedGetFeedParams {
   int32_t filter_id;
   int32_t limit;
   std::optional<bool> offset_to_max_read;
+  std::optional<Json> settings;
   std::optional<Json> offset_position;
   int32_t add_offset = 0;
   std::optional<Json> max_position;
@@ -4343,6 +4419,12 @@ struct FeedGetFeedParams {
 struct FeedGetForYouParams {
   int32_t limit;
   std::optional<bool> refresh;
+  std::optional<std::string> query;
+};
+
+struct FeedGetHiddenChannelsParams {
+  std::string offset;
+  int32_t limit;
   std::optional<std::string> query;
 };
 
@@ -4364,8 +4446,31 @@ struct FeedReadFeedParams {
   Json max_position;
 };
 
+struct FeedSetChannelHiddenParams {
+  Peer channel;
+  bool hidden;
+};
+
+struct FeedSetExpandedViewParams {
+  bool expanded_view;
+};
+
+struct FeedSetForYouSettingsParams {
+  std::optional<std::string> translate_to_lang;
+  std::optional<std::vector<std::string>> do_not_translate_langs;
+};
+
 struct FeedSetInterestCategoriesParams {
   std::vector<int32_t> category_ids;
+};
+
+struct FeedSetSelectedTabParams {
+  bool open_added;
+};
+
+struct FeedTranslatePostsParams {
+  std::vector<Json> posts;
+  std::string to_lang;
 };
 
 class FeedApi {
@@ -4386,6 +4491,7 @@ class FeedApi {
     a.set("filter_id", detail::to_json(p.filter_id));
     a.set("limit", detail::to_json(p.limit));
     if (p.offset_to_max_read) a.set("offset_to_max_read", detail::to_json(*p.offset_to_max_read));
+    if (p.settings) a.set("settings", detail::to_json(*p.settings));
     if (p.offset_position) a.set("offset_position", detail::to_json(*p.offset_position));
     a.set("add_offset", detail::to_json(p.add_offset));
     if (p.max_position) a.set("max_position", detail::to_json(*p.max_position));
@@ -4403,11 +4509,26 @@ class FeedApi {
     return c_.call("feed.getForYou", a);
   }
 
+  /// feed.getHiddenChannels -> feed.HiddenChannels
+  Json get_hidden_channels(const FeedGetHiddenChannelsParams& p) {
+    Json a = Json::object();
+    a.set("offset", detail::to_json(p.offset));
+    a.set("limit", detail::to_json(p.limit));
+    if (p.query) a.set("query", detail::to_json(*p.query));
+    return c_.call("feed.getHiddenChannels", a);
+  }
+
   /// feed.getInterestCategories -> feed.InterestCategories
   Json get_interest_categories(const FeedGetInterestCategoriesParams& p) {
     Json a = Json::object();
     a.set("hash", detail::to_json(p.hash));
     return c_.call("feed.getInterestCategories", a);
+  }
+
+  /// feed.getSettings -> FeedSettings
+  Json get_settings() {
+    Json a = Json::object();
+    return c_.call("feed.getSettings", a);
   }
 
   /// feed.getSponsoredMessages -> messages.SponsoredMessages
@@ -4433,11 +4554,49 @@ class FeedApi {
     return c_.call("feed.readFeed", a);
   }
 
+  /// feed.setChannelHidden -> Bool
+  Json set_channel_hidden(const FeedSetChannelHiddenParams& p) {
+    Json a = Json::object();
+    a.set("channel", detail::to_json(p.channel));
+    a.set("hidden", detail::to_json(p.hidden));
+    return c_.call("feed.setChannelHidden", a);
+  }
+
+  /// feed.setExpandedView -> FeedSettings
+  Json set_expanded_view(const FeedSetExpandedViewParams& p) {
+    Json a = Json::object();
+    a.set("expanded_view", detail::to_json(p.expanded_view));
+    return c_.call("feed.setExpandedView", a);
+  }
+
+  /// feed.setForYouSettings -> FeedSettings
+  Json set_for_you_settings(const FeedSetForYouSettingsParams& p) {
+    Json a = Json::object();
+    if (p.translate_to_lang) a.set("translate_to_lang", detail::to_json(*p.translate_to_lang));
+    if (p.do_not_translate_langs) a.set("do_not_translate_langs", detail::to_json(*p.do_not_translate_langs));
+    return c_.call("feed.setForYouSettings", a);
+  }
+
   /// feed.setInterestCategories -> Bool
   Json set_interest_categories(const FeedSetInterestCategoriesParams& p) {
     Json a = Json::object();
     a.set("category_ids", detail::to_json(p.category_ids));
     return c_.call("feed.setInterestCategories", a);
+  }
+
+  /// feed.setSelectedTab -> FeedSettings
+  Json set_selected_tab(const FeedSetSelectedTabParams& p) {
+    Json a = Json::object();
+    a.set("open_added", detail::to_json(p.open_added));
+    return c_.call("feed.setSelectedTab", a);
+  }
+
+  /// feed.translatePosts -> messages.TranslatedText
+  Json translate_posts(const FeedTranslatePostsParams& p) {
+    Json a = Json::object();
+    a.set("posts", detail::to_json(p.posts));
+    a.set("to_lang", detail::to_json(p.to_lang));
+    return c_.call("feed.translatePosts", a);
   }
 
  private:
