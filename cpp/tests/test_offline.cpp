@@ -139,7 +139,7 @@ TEST(base64_encoding) {
 TEST(native_library_answers_offline) {
   Client c(opts());
   Json info = c.call("tl_info");
-  CHECK(info["functions"].integer() > 800 && info["layer"].integer() == 236);
+  CHECK(info["functions"].integer() > 800 && info["layer"].integer() == api::kLayer);
   CHECK_THROWS(c.call("get_me"), NotConnectedError);
   CHECK(c.encode("users.getUsers", Json::object({{"id", Json::array({"inputUserSelf"})}})).size() == 16);
   CHECK(c.decode("account.checkUsername", {0xb5, 0x75, 0x72, 0x99}).boolean());
@@ -198,7 +198,7 @@ TEST(many_async_calls_all_complete) {
   std::vector<std::future<Json>> all;
   for (int i = 0; i < 60; ++i) all.push_back(c.call_async("tl_info"));
   int ok = 0;
-  for (auto& f : all) ok += f.get()["layer"].integer() == 236;
+  for (auto& f : all) ok += f.get()["layer"].integer() == api::kLayer;
   CHECK(ok == 60);
   CHECK_THROWS(c.call_async("get_me").get(), NotConnectedError);
 }
@@ -469,7 +469,7 @@ TEST(generated_api_fills_defaults_and_passes_parameters) {
   CHECK(b["peer"].integer() == 77 && b["message"].str() == "hi" && b["silent"].boolean() && !b.contains("no_webpage"));
   api.help.get_config();
   CHECK(f.calls[2].first == "help.getConfig");
-  CHECK(api::kLayer == 236);
+  CHECK(api::kLayer > 200);
 }
 
 TEST(generated_api_converts_vectors_peers_and_bytes) {

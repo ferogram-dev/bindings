@@ -96,7 +96,7 @@ fun main(args: Array<String>) {
         val c = Client(1, "hash")
         val info = asObject(c.call("tl_info"))
         check((info.long("functions") ?: 0) > 800)
-        eq(236L, info.long("layer"))
+        eq(LAYER.toLong(), info.long("layer"))
         raises<NotConnectedException> { c.call("get_me") }
         eq(16, c.encode("users.getUsers", mapOf("id" to listOf("inputUserSelf"))).size)
         eq(true, c.decode("account.checkUsername", byteArrayOf(0xb5.toByte(), 0x75, 0x72, 0x99.toByte())))
@@ -137,7 +137,7 @@ fun main(args: Array<String>) {
         ))
         eq("X", (f.users.getUsers(listOf("@durov"))[0] as Map<*, *>)["first_name"])
         eq(true, f.account.checkUsername("name"))
-        eq(236, LAYER)
+        check(LAYER > 200)
     }
 
     test("friendly send_message packs buttons") {

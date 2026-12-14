@@ -7,6 +7,7 @@ import {
   Client,
   ClosedError,
   FerogramError,
+  LAYER,
   Message,
   NotConnectedError,
   RpcError,
@@ -52,7 +53,7 @@ test('the native library answers offline', async () => {
   try {
     const info = await c.call('tl_info');
     assert.ok(info.functions > 800);
-    assert.equal(info.layer, 236);
+    assert.equal(info.layer, LAYER);
     await assert.rejects(c.call('get_me'), (e) => e instanceof NotConnectedError && e.code === -6);
     assert.equal(c.encode('users.getUsers', { id: ['inputUserSelf'] }).length, 16);
     assert.equal(c.decode('account.checkUsername', Buffer.from('b5757299', 'hex')), true);
@@ -79,7 +80,7 @@ test('many calls at once all resolve', async () => {
   const c = new Client({ apiId: 1, apiHash: 'hash' });
   try {
     const all = await Promise.all(Array.from({ length: 60 }, () => c.call('tl_info')));
-    assert.ok(all.every((r) => r.layer === 236));
+    assert.ok(all.every((r) => r.layer === LAYER));
   } finally {
     c.close();
   }
@@ -417,7 +418,7 @@ test('a script that only awaits a call prints the reply and exits by itself', ()
     ['-e', "const {Client}=require(process.argv[1]);(async()=>{const c=new Client({apiId:1,apiHash:'h'});console.log((await c.call('tl_info')).layer);c.close();})()", require.resolve('../index')],
     { encoding: 'utf8', timeout: 20000, env: process.env },
   );
-  assert.equal(out.trim(), '236');
+  assert.equal(out.trim(), String(LAYER));
 });
 
 test('a connected-then-failed client does not keep the process alive', () => {

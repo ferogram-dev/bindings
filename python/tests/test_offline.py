@@ -49,7 +49,7 @@ class NativeTests(unittest.TestCase):
 class GeneratedApiTests(unittest.TestCase):
     def test_namespaces_and_layer(self):
         c, _ = recorder()
-        self.assertEqual(_api.LAYER, 236)
+        self.assertEqual(_api.LAYER, Client(1, "hash").call("tl_info")["layer"])
         for name in ("messages", "users", "channels", "account", "tl"):
             self.assertTrue(hasattr(c, name), name)
 
