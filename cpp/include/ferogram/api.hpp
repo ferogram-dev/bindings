@@ -6,7 +6,7 @@
 namespace ferogram {
 namespace api {
 
-inline constexpr int kLayer = 237;
+inline constexpr int kLayer = 239;
 
 namespace detail {
 inline Json to_json(const Json& v) { return v; }
@@ -68,6 +68,12 @@ struct AccountConfirmSimBindParams {
   std::string phone_code_hash;
   std::string phone_code;
   std::optional<Json> sim;
+  std::optional<Json> status;
+};
+
+struct AccountConfirmSimBindNativeParams {
+  std::string nonce;
+  Json status;
 };
 
 struct AccountConfirmSimBindOutboundParams {
@@ -297,6 +303,10 @@ struct AccountReportSimStateParams {
   std::optional<bool> sim_present;
   std::optional<bool> sim_changed;
   std::optional<Json> sim;
+};
+
+struct AccountReportSimStatusParams {
+  Json status;
 };
 
 struct AccountRequestSimBindParams {
@@ -641,7 +651,16 @@ class AccountApi {
     a.set("phone_code_hash", detail::to_json(p.phone_code_hash));
     a.set("phone_code", detail::to_json(p.phone_code));
     if (p.sim) a.set("sim", detail::to_json(*p.sim));
+    if (p.status) a.set("status", detail::to_json(*p.status));
     return c_.call("account.confirmSimBind", a);
+  }
+
+  /// account.confirmSimBindNative -> Updates
+  Json confirm_sim_bind_native(const AccountConfirmSimBindNativeParams& p) {
+    Json a = Json::object();
+    a.set("nonce", detail::to_json(p.nonce));
+    a.set("status", detail::to_json(p.status));
+    return c_.call("account.confirmSimBindNative", a);
   }
 
   /// account.confirmSimBindOutbound -> Updates
@@ -1131,11 +1150,24 @@ class AccountApi {
     return c_.call("account.reportSimState", a);
   }
 
+  /// account.reportSimStatus -> Updates
+  Json report_sim_status(const AccountReportSimStatusParams& p) {
+    Json a = Json::object();
+    a.set("status", detail::to_json(p.status));
+    return c_.call("account.reportSimStatus", a);
+  }
+
   /// account.requestSimBind -> auth.SentCode
   Json request_sim_bind(const AccountRequestSimBindParams& p) {
     Json a = Json::object();
     a.set("settings", detail::to_json(p.settings));
     return c_.call("account.requestSimBind", a);
+  }
+
+  /// account.requestSimBindNative -> account.SimBindNonce
+  Json request_sim_bind_native() {
+    Json a = Json::object();
+    return c_.call("account.requestSimBindNative", a);
   }
 
   /// account.requestSimBindOutbound -> account.SimBindChallenge
@@ -1588,6 +1620,106 @@ class AccountApi {
   Caller& c_;
 };
 
+// agent
+struct AgentConnectParams {
+  std::string provider;
+  std::string key;
+};
+
+struct AgentDisconnectParams {
+  std::string provider;
+};
+
+struct AgentGetModelsParams {
+  std::string provider;
+  int32_t limit;
+  std::optional<std::string> query;
+  std::optional<std::string> offset;
+};
+
+struct AgentGetProvidersParams {
+  int64_t hash = 0;
+};
+
+struct AgentSetActiveProviderParams {
+  std::string provider;
+};
+
+struct AgentSetEffortParams {
+  std::string effort;
+};
+
+struct AgentSetModelParams {
+  std::string model;
+};
+
+class AgentApi {
+ public:
+  explicit AgentApi(Caller& c) : c_(c) {}
+
+  /// agent.connect -> agent.Settings
+  Json connect(const AgentConnectParams& p) {
+    Json a = Json::object();
+    a.set("provider", detail::to_json(p.provider));
+    a.set("key", detail::to_json(p.key));
+    return c_.call("agent.connect", a);
+  }
+
+  /// agent.disconnect -> agent.Settings
+  Json disconnect(const AgentDisconnectParams& p) {
+    Json a = Json::object();
+    a.set("provider", detail::to_json(p.provider));
+    return c_.call("agent.disconnect", a);
+  }
+
+  /// agent.getModels -> agent.Models
+  Json get_models(const AgentGetModelsParams& p) {
+    Json a = Json::object();
+    a.set("provider", detail::to_json(p.provider));
+    a.set("limit", detail::to_json(p.limit));
+    if (p.query) a.set("query", detail::to_json(*p.query));
+    if (p.offset) a.set("offset", detail::to_json(*p.offset));
+    return c_.call("agent.getModels", a);
+  }
+
+  /// agent.getProviders -> agent.Providers
+  Json get_providers(const AgentGetProvidersParams& p) {
+    Json a = Json::object();
+    a.set("hash", detail::to_json(p.hash));
+    return c_.call("agent.getProviders", a);
+  }
+
+  /// agent.getSettings -> agent.Settings
+  Json get_settings() {
+    Json a = Json::object();
+    return c_.call("agent.getSettings", a);
+  }
+
+  /// agent.setActiveProvider -> agent.Settings
+  Json set_active_provider(const AgentSetActiveProviderParams& p) {
+    Json a = Json::object();
+    a.set("provider", detail::to_json(p.provider));
+    return c_.call("agent.setActiveProvider", a);
+  }
+
+  /// agent.setEffort -> agent.Settings
+  Json set_effort(const AgentSetEffortParams& p) {
+    Json a = Json::object();
+    a.set("effort", detail::to_json(p.effort));
+    return c_.call("agent.setEffort", a);
+  }
+
+  /// agent.setModel -> agent.Settings
+  Json set_model(const AgentSetModelParams& p) {
+    Json a = Json::object();
+    a.set("model", detail::to_json(p.model));
+    return c_.call("agent.setModel", a);
+  }
+
+ private:
+  Caller& c_;
+};
+
 // aicompose
 struct AicomposeCreateToneParams {
   int64_t emoji_id;
@@ -1843,6 +1975,7 @@ struct AuthSendCodeParams {
 struct AuthSignInParams {
   std::string phone_number;
   std::string phone_code_hash;
+  std::optional<bool> auto_code_entry;
   std::optional<std::string> phone_code;
   std::optional<Json> email_verification;
 };
@@ -1853,6 +1986,7 @@ struct AuthSignUpParams {
   std::string first_name;
   std::string last_name;
   std::optional<bool> no_joined_notifications;
+  std::optional<bool> auto_code_entry;
 };
 
 class AuthApi {
@@ -2091,6 +2225,7 @@ class AuthApi {
     Json a = Json::object();
     a.set("phone_number", detail::to_json(p.phone_number));
     a.set("phone_code_hash", detail::to_json(p.phone_code_hash));
+    if (p.auto_code_entry) a.set("auto_code_entry", detail::to_json(*p.auto_code_entry));
     if (p.phone_code) a.set("phone_code", detail::to_json(*p.phone_code));
     if (p.email_verification) a.set("email_verification", detail::to_json(*p.email_verification));
     return c_.call("auth.signIn", a);
@@ -2104,6 +2239,7 @@ class AuthApi {
     a.set("first_name", detail::to_json(p.first_name));
     a.set("last_name", detail::to_json(p.last_name));
     if (p.no_joined_notifications) a.set("no_joined_notifications", detail::to_json(*p.no_joined_notifications));
+    if (p.auto_code_entry) a.set("auto_code_entry", detail::to_json(*p.auto_code_entry));
     return c_.call("auth.signUp", a);
   }
 
@@ -2297,6 +2433,8 @@ struct BotsSetBotInfoParams {
   std::optional<std::string> name;
   std::optional<std::string> about;
   std::optional<std::string> description;
+  std::optional<Json> description_photo;
+  std::optional<Json> description_document;
 };
 
 struct BotsSetBotMenuButtonParams {
@@ -2659,6 +2797,8 @@ class BotsApi {
     if (p.name) a.set("name", detail::to_json(*p.name));
     if (p.about) a.set("about", detail::to_json(*p.about));
     if (p.description) a.set("description", detail::to_json(*p.description));
+    if (p.description_photo) a.set("description_photo", detail::to_json(*p.description_photo));
+    if (p.description_document) a.set("description_document", detail::to_json(*p.description_document));
     return c_.call("bots.setBotInfo", a);
   }
 
@@ -3872,6 +4012,7 @@ struct ContactsAddContactParams {
 struct ContactsBlockParams {
   Peer id;
   std::optional<bool> my_stories_from;
+  std::optional<int32_t> until_date;
 };
 
 struct ContactsBlockFromRepliesParams {
@@ -4020,6 +4161,7 @@ class ContactsApi {
     Json a = Json::object();
     a.set("id", detail::to_json(p.id));
     if (p.my_stories_from) a.set("my_stories_from", detail::to_json(*p.my_stories_from));
+    if (p.until_date) a.set("until_date", detail::to_json(*p.until_date));
     return c_.call("contacts.block", a);
   }
 
@@ -4262,8 +4404,10 @@ struct EphemeralEditMessageParams {
   int32_t id;
   std::optional<bool> invert_media;
   std::optional<bool> welcome;
+  std::optional<bool> transcribed;
   std::optional<Peer> peer;
   std::optional<std::string> message;
+  std::optional<std::vector<Json>> transcription_timestamps;
   std::optional<Json> media;
   std::optional<std::vector<Json>> entities;
   std::optional<Json> reply_markup;
@@ -4295,8 +4439,10 @@ struct EphemeralSendMessageParams {
   std::optional<bool> welcome;
   std::optional<bool> anchor;
   std::optional<bool> noforwards;
+  std::optional<bool> transcribed;
   std::optional<Peer> peer;
   std::optional<int64_t> query_id;
+  std::optional<std::vector<Json>> transcription_timestamps;
   std::optional<std::vector<Json>> entities;
   std::optional<Json> media;
   std::optional<Json> reply_markup;
@@ -4339,8 +4485,10 @@ class EphemeralApi {
     a.set("id", detail::to_json(p.id));
     if (p.invert_media) a.set("invert_media", detail::to_json(*p.invert_media));
     if (p.welcome) a.set("welcome", detail::to_json(*p.welcome));
+    if (p.transcribed) a.set("transcribed", detail::to_json(*p.transcribed));
     if (p.peer) a.set("peer", detail::to_json(*p.peer));
     if (p.message) a.set("message", detail::to_json(*p.message));
+    if (p.transcription_timestamps) a.set("transcription_timestamps", detail::to_json(*p.transcription_timestamps));
     if (p.media) a.set("media", detail::to_json(*p.media));
     if (p.entities) a.set("entities", detail::to_json(*p.entities));
     if (p.reply_markup) a.set("reply_markup", detail::to_json(*p.reply_markup));
@@ -4384,8 +4532,10 @@ class EphemeralApi {
     if (p.welcome) a.set("welcome", detail::to_json(*p.welcome));
     if (p.anchor) a.set("anchor", detail::to_json(*p.anchor));
     if (p.noforwards) a.set("noforwards", detail::to_json(*p.noforwards));
+    if (p.transcribed) a.set("transcribed", detail::to_json(*p.transcribed));
     if (p.peer) a.set("peer", detail::to_json(*p.peer));
     if (p.query_id) a.set("query_id", detail::to_json(*p.query_id));
+    if (p.transcription_timestamps) a.set("transcription_timestamps", detail::to_json(*p.transcription_timestamps));
     if (p.entities) a.set("entities", detail::to_json(*p.entities));
     if (p.media) a.set("media", detail::to_json(*p.media));
     if (p.reply_markup) a.set("reply_markup", detail::to_json(*p.reply_markup));
@@ -4624,6 +4774,11 @@ class FoldersApi {
 };
 
 // fragment
+struct FragmentAssignUsernameParams {
+  std::string username;
+  std::optional<Peer> peer;
+};
+
 struct FragmentGetCollectibleInfoParams {
   Json collectible;
 };
@@ -4631,6 +4786,14 @@ struct FragmentGetCollectibleInfoParams {
 class FragmentApi {
  public:
   explicit FragmentApi(Caller& c) : c_(c) {}
+
+  /// fragment.assignUsername -> fragment.AssignUsernameResult
+  Json assign_username(const FragmentAssignUsernameParams& p) {
+    Json a = Json::object();
+    a.set("username", detail::to_json(p.username));
+    if (p.peer) a.set("peer", detail::to_json(*p.peer));
+    return c_.call("fragment.assignUsername", a);
+  }
 
   /// fragment.getCollectibleInfo -> fragment.CollectibleInfo
   Json get_collectible_info(const FragmentGetCollectibleInfoParams& p) {
@@ -5228,7 +5391,9 @@ struct MessagesEditInlineBotMessageParams {
   Json id;
   std::optional<bool> no_webpage;
   std::optional<bool> invert_media;
+  std::optional<bool> transcribed;
   std::optional<std::string> message;
+  std::optional<std::vector<Json>> transcription_timestamps;
   std::optional<Json> media;
   std::optional<Json> reply_markup;
   std::optional<std::vector<Json>> entities;
@@ -5246,7 +5411,9 @@ struct MessagesEditMessageParams {
   int32_t id;
   std::optional<bool> no_webpage;
   std::optional<bool> invert_media;
+  std::optional<bool> transcribed;
   std::optional<std::string> message;
+  std::optional<std::vector<Json>> transcription_timestamps;
   std::optional<Json> media;
   std::optional<Json> reply_markup;
   std::optional<std::vector<Json>> entities;
@@ -6258,7 +6425,9 @@ struct MessagesSendMediaParams {
   std::optional<bool> update_stickersets_order;
   std::optional<bool> invert_media;
   std::optional<bool> allow_paid_floodskip;
+  std::optional<bool> transcribed;
   std::optional<Json> reply_to;
+  std::optional<std::vector<Json>> transcription_timestamps;
   std::optional<Json> reply_markup;
   std::optional<std::vector<Json>> entities;
   std::optional<int32_t> schedule_date;
@@ -6560,6 +6729,7 @@ struct MessagesTranslateRichMessageParams {
   std::optional<std::vector<int32_t>> id;
   std::optional<std::vector<Json>> text;
   std::optional<std::string> tone;
+  std::optional<std::string> ref;
 };
 
 struct MessagesTranslateTextParams {
@@ -6568,6 +6738,7 @@ struct MessagesTranslateTextParams {
   std::optional<std::vector<int32_t>> id;
   std::optional<std::vector<Json>> text;
   std::optional<std::string> tone;
+  std::optional<std::string> ref;
 };
 
 struct MessagesUninstallStickerSetParams {
@@ -7035,7 +7206,9 @@ class MessagesApi {
     a.set("id", detail::to_json(p.id));
     if (p.no_webpage) a.set("no_webpage", detail::to_json(*p.no_webpage));
     if (p.invert_media) a.set("invert_media", detail::to_json(*p.invert_media));
+    if (p.transcribed) a.set("transcribed", detail::to_json(*p.transcribed));
     if (p.message) a.set("message", detail::to_json(*p.message));
+    if (p.transcription_timestamps) a.set("transcription_timestamps", detail::to_json(*p.transcription_timestamps));
     if (p.media) a.set("media", detail::to_json(*p.media));
     if (p.reply_markup) a.set("reply_markup", detail::to_json(*p.reply_markup));
     if (p.entities) a.set("entities", detail::to_json(*p.entities));
@@ -7059,7 +7232,9 @@ class MessagesApi {
     a.set("id", detail::to_json(p.id));
     if (p.no_webpage) a.set("no_webpage", detail::to_json(*p.no_webpage));
     if (p.invert_media) a.set("invert_media", detail::to_json(*p.invert_media));
+    if (p.transcribed) a.set("transcribed", detail::to_json(*p.transcribed));
     if (p.message) a.set("message", detail::to_json(*p.message));
+    if (p.transcription_timestamps) a.set("transcription_timestamps", detail::to_json(*p.transcription_timestamps));
     if (p.media) a.set("media", detail::to_json(*p.media));
     if (p.reply_markup) a.set("reply_markup", detail::to_json(*p.reply_markup));
     if (p.entities) a.set("entities", detail::to_json(*p.entities));
@@ -8605,7 +8780,9 @@ class MessagesApi {
     if (p.update_stickersets_order) a.set("update_stickersets_order", detail::to_json(*p.update_stickersets_order));
     if (p.invert_media) a.set("invert_media", detail::to_json(*p.invert_media));
     if (p.allow_paid_floodskip) a.set("allow_paid_floodskip", detail::to_json(*p.allow_paid_floodskip));
+    if (p.transcribed) a.set("transcribed", detail::to_json(*p.transcribed));
     if (p.reply_to) a.set("reply_to", detail::to_json(*p.reply_to));
+    if (p.transcription_timestamps) a.set("transcription_timestamps", detail::to_json(*p.transcription_timestamps));
     if (p.reply_markup) a.set("reply_markup", detail::to_json(*p.reply_markup));
     if (p.entities) a.set("entities", detail::to_json(*p.entities));
     if (p.schedule_date) a.set("schedule_date", detail::to_json(*p.schedule_date));
@@ -9036,6 +9213,7 @@ class MessagesApi {
     if (p.id) a.set("id", detail::to_json(*p.id));
     if (p.text) a.set("text", detail::to_json(*p.text));
     if (p.tone) a.set("tone", detail::to_json(*p.tone));
+    if (p.ref) a.set("ref", detail::to_json(*p.ref));
     return c_.call("messages.translateRichMessage", a);
   }
 
@@ -9047,6 +9225,7 @@ class MessagesApi {
     if (p.id) a.set("id", detail::to_json(*p.id));
     if (p.text) a.set("text", detail::to_json(*p.text));
     if (p.tone) a.set("tone", detail::to_json(*p.tone));
+    if (p.ref) a.set("ref", detail::to_json(*p.ref));
     return c_.call("messages.translateText", a);
   }
 
@@ -9500,6 +9679,15 @@ struct PaymentsGetUniqueStarGiftParams {
 
 struct PaymentsGetUniqueStarGiftValueInfoParams {
   std::string slug;
+};
+
+struct PaymentsGetUnlistedStarGiftsParams {
+  std::vector<int64_t> gift_ids;
+  std::string offset;
+  int32_t limit;
+  std::optional<bool> offerable;
+  std::optional<std::vector<Json>> attributes;
+  std::optional<int32_t> gift_num;
 };
 
 struct PaymentsLaunchPrepaidGiveawayParams {
@@ -10181,6 +10369,18 @@ class PaymentsApi {
     Json a = Json::object();
     a.set("slug", detail::to_json(p.slug));
     return c_.call("payments.getUniqueStarGiftValueInfo", a);
+  }
+
+  /// payments.getUnlistedStarGifts -> payments.UnlistedStarGifts
+  Json get_unlisted_star_gifts(const PaymentsGetUnlistedStarGiftsParams& p) {
+    Json a = Json::object();
+    a.set("gift_ids", detail::to_json(p.gift_ids));
+    a.set("offset", detail::to_json(p.offset));
+    a.set("limit", detail::to_json(p.limit));
+    if (p.offerable) a.set("offerable", detail::to_json(*p.offerable));
+    if (p.attributes) a.set("attributes", detail::to_json(*p.attributes));
+    if (p.gift_num) a.set("gift_num", detail::to_json(*p.gift_num));
+    return c_.call("payments.getUnlistedStarGifts", a);
   }
 
   /// payments.launchPrepaidGiveaway -> Updates
@@ -12889,6 +13089,7 @@ class Api {
  public:
   explicit Api(Caller& c)
       : account(c),
+        agent(c),
         aicompose(c),
         auth(c),
         bots(c),
@@ -12919,6 +13120,7 @@ class Api {
         wallet(c) {}
 
   AccountApi account;
+  AgentApi agent;
   AicomposeApi aicompose;
   AuthApi auth;
   BotsApi bots;

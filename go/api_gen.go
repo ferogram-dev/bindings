@@ -5,14 +5,15 @@ package ferogram
 import "context"
 
 // Layer is the Telegram API layer of the schema this file was generated from.
-const Layer = 237
+const Layer = 239
 
 // FunctionCount is the number of TL functions wrapped below.
-const FunctionCount = 913
+const FunctionCount = 926
 
 // api holds one field per TL namespace. Client embeds it.
 type api struct {
 	Account     *AccountAPI
+	Agent       *AgentAPI
 	Aicompose   *AicomposeAPI
 	Auth        *AuthAPI
 	Bots        *BotsAPI
@@ -45,6 +46,7 @@ type api struct {
 
 func (a *api) init(c *Client) {
 	a.Account = &AccountAPI{c}
+	a.Agent = &AgentAPI{c}
 	a.Aicompose = &AicomposeAPI{c}
 	a.Auth = &AuthAPI{c}
 	a.Bots = &BotsAPI{c}
@@ -191,12 +193,26 @@ type AccountConfirmSimBindParams struct {
 	PhoneCodeHash string `json:"phone_code_hash"`
 	PhoneCode     string `json:"phone_code"`
 	Sim           any    `json:"sim,omitempty"`
+	Status        any    `json:"status,omitempty"`
 }
 
 // ConfirmSimBind calls account.confirmSimBind and returns Updates.
 func (a *AccountAPI) ConfirmSimBind(ctx context.Context, p AccountConfirmSimBindParams) (Object, error) {
 	var out Object
 	err := a.c.CallInto(ctx, "account.confirmSimBind", p, &out)
+	return out, err
+}
+
+// AccountConfirmSimBindNativeParams holds the parameters of account.confirmSimBindNative.
+type AccountConfirmSimBindNativeParams struct {
+	Nonce  string `json:"nonce"`
+	Status any    `json:"status"`
+}
+
+// ConfirmSimBindNative calls account.confirmSimBindNative and returns Updates.
+func (a *AccountAPI) ConfirmSimBindNative(ctx context.Context, p AccountConfirmSimBindNativeParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "account.confirmSimBindNative", p, &out)
 	return out, err
 }
 
@@ -946,6 +962,18 @@ func (a *AccountAPI) ReportSimState(ctx context.Context, p AccountReportSimState
 	return out, err
 }
 
+// AccountReportSimStatusParams holds the parameters of account.reportSimStatus.
+type AccountReportSimStatusParams struct {
+	Status any `json:"status"`
+}
+
+// ReportSimStatus calls account.reportSimStatus and returns Updates.
+func (a *AccountAPI) ReportSimStatus(ctx context.Context, p AccountReportSimStatusParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "account.reportSimStatus", p, &out)
+	return out, err
+}
+
 // AccountRequestSimBindParams holds the parameters of account.requestSimBind.
 type AccountRequestSimBindParams struct {
 	Settings any `json:"settings"`
@@ -955,6 +983,13 @@ type AccountRequestSimBindParams struct {
 func (a *AccountAPI) RequestSimBind(ctx context.Context, p AccountRequestSimBindParams) (Object, error) {
 	var out Object
 	err := a.c.CallInto(ctx, "account.requestSimBind", p, &out)
+	return out, err
+}
+
+// RequestSimBindNative calls account.requestSimBindNative and returns account.SimBindNonce.
+func (a *AccountAPI) RequestSimBindNative(ctx context.Context) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "account.requestSimBindNative", nil, &out)
 	return out, err
 }
 
@@ -1665,6 +1700,104 @@ func (a *AccountAPI) VerifyPhone(ctx context.Context, p AccountVerifyPhoneParams
 	return out, err
 }
 
+// AgentAPI wraps the agent namespace.
+type AgentAPI struct{ c *Client }
+
+// AgentConnectParams holds the parameters of agent.connect.
+type AgentConnectParams struct {
+	Provider string `json:"provider"`
+	Key      string `json:"key"`
+}
+
+// Connect calls agent.connect and returns agent.Settings.
+func (a *AgentAPI) Connect(ctx context.Context, p AgentConnectParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "agent.connect", p, &out)
+	return out, err
+}
+
+// AgentDisconnectParams holds the parameters of agent.disconnect.
+type AgentDisconnectParams struct {
+	Provider string `json:"provider"`
+}
+
+// Disconnect calls agent.disconnect and returns agent.Settings.
+func (a *AgentAPI) Disconnect(ctx context.Context, p AgentDisconnectParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "agent.disconnect", p, &out)
+	return out, err
+}
+
+// AgentGetModelsParams holds the parameters of agent.getModels.
+type AgentGetModelsParams struct {
+	Provider string  `json:"provider"`
+	Query    *string `json:"query,omitempty"`
+	Offset   *string `json:"offset,omitempty"`
+	Limit    int32   `json:"limit"`
+}
+
+// GetModels calls agent.getModels and returns agent.Models.
+func (a *AgentAPI) GetModels(ctx context.Context, p AgentGetModelsParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "agent.getModels", p, &out)
+	return out, err
+}
+
+// AgentGetProvidersParams holds the parameters of agent.getProviders.
+type AgentGetProvidersParams struct {
+	Hash int64 `json:"hash"`
+}
+
+// GetProviders calls agent.getProviders and returns agent.Providers.
+func (a *AgentAPI) GetProviders(ctx context.Context, p AgentGetProvidersParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "agent.getProviders", p, &out)
+	return out, err
+}
+
+// GetSettings calls agent.getSettings and returns agent.Settings.
+func (a *AgentAPI) GetSettings(ctx context.Context) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "agent.getSettings", nil, &out)
+	return out, err
+}
+
+// AgentSetActiveProviderParams holds the parameters of agent.setActiveProvider.
+type AgentSetActiveProviderParams struct {
+	Provider string `json:"provider"`
+}
+
+// SetActiveProvider calls agent.setActiveProvider and returns agent.Settings.
+func (a *AgentAPI) SetActiveProvider(ctx context.Context, p AgentSetActiveProviderParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "agent.setActiveProvider", p, &out)
+	return out, err
+}
+
+// AgentSetEffortParams holds the parameters of agent.setEffort.
+type AgentSetEffortParams struct {
+	Effort string `json:"effort"`
+}
+
+// SetEffort calls agent.setEffort and returns agent.Settings.
+func (a *AgentAPI) SetEffort(ctx context.Context, p AgentSetEffortParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "agent.setEffort", p, &out)
+	return out, err
+}
+
+// AgentSetModelParams holds the parameters of agent.setModel.
+type AgentSetModelParams struct {
+	Model string `json:"model"`
+}
+
+// SetModel calls agent.setModel and returns agent.Settings.
+func (a *AgentAPI) SetModel(ctx context.Context, p AgentSetModelParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "agent.setModel", p, &out)
+	return out, err
+}
+
 // AicomposeAPI wraps the aicompose namespace.
 type AicomposeAPI struct{ c *Client }
 
@@ -2134,6 +2267,7 @@ func (a *AuthAPI) SendCode(ctx context.Context, p AuthSendCodeParams) (Object, e
 
 // AuthSignInParams holds the parameters of auth.signIn.
 type AuthSignInParams struct {
+	AutoCodeEntry     bool    `json:"auto_code_entry,omitempty"`
 	PhoneNumber       string  `json:"phone_number"`
 	PhoneCodeHash     string  `json:"phone_code_hash"`
 	PhoneCode         *string `json:"phone_code,omitempty"`
@@ -2150,6 +2284,7 @@ func (a *AuthAPI) SignIn(ctx context.Context, p AuthSignInParams) (Object, error
 // AuthSignUpParams holds the parameters of auth.signUp.
 type AuthSignUpParams struct {
 	NoJoinedNotifications bool   `json:"no_joined_notifications,omitempty"`
+	AutoCodeEntry         bool   `json:"auto_code_entry,omitempty"`
 	PhoneNumber           string `json:"phone_number"`
 	PhoneCodeHash         string `json:"phone_code_hash"`
 	FirstName             string `json:"first_name"`
@@ -2634,11 +2769,13 @@ func (a *BotsAPI) SetBotGroupDefaultAdminRights(ctx context.Context, p BotsSetBo
 
 // BotsSetBotInfoParams holds the parameters of bots.setBotInfo.
 type BotsSetBotInfoParams struct {
-	Bot         any     `json:"bot,omitempty"`
-	LangCode    string  `json:"lang_code"`
-	Name        *string `json:"name,omitempty"`
-	About       *string `json:"about,omitempty"`
-	Description *string `json:"description,omitempty"`
+	Bot                 any     `json:"bot,omitempty"`
+	LangCode            string  `json:"lang_code"`
+	Name                *string `json:"name,omitempty"`
+	About               *string `json:"about,omitempty"`
+	Description         *string `json:"description,omitempty"`
+	DescriptionPhoto    any     `json:"description_photo,omitempty"`
+	DescriptionDocument any     `json:"description_document,omitempty"`
 }
 
 // SetBotInfo calls bots.setBotInfo and returns Bool.
@@ -3859,8 +3996,9 @@ func (a *ContactsAPI) AddContact(ctx context.Context, p ContactsAddContactParams
 
 // ContactsBlockParams holds the parameters of contacts.block.
 type ContactsBlockParams struct {
-	MyStoriesFrom bool `json:"my_stories_from,omitempty"`
-	ID            any  `json:"id"`
+	MyStoriesFrom bool   `json:"my_stories_from,omitempty"`
+	UntilDate     *int32 `json:"until_date,omitempty"`
+	ID            any    `json:"id"`
 }
 
 // Block calls contacts.block and returns Bool.
@@ -4243,16 +4381,18 @@ func (a *EphemeralAPI) DeleteWelcomeMessage(ctx context.Context, p EphemeralDele
 
 // EphemeralEditMessageParams holds the parameters of ephemeral.editMessage.
 type EphemeralEditMessageParams struct {
-	InvertMedia bool    `json:"invert_media,omitempty"`
-	Welcome     bool    `json:"welcome,omitempty"`
-	Peer        any     `json:"peer,omitempty"`
-	ReceiverID  any     `json:"receiver_id"`
-	ID          int32   `json:"id"`
-	Message     *string `json:"message,omitempty"`
-	Media       any     `json:"media,omitempty"`
-	Entities    []any   `json:"entities,omitempty"`
-	ReplyMarkup any     `json:"reply_markup,omitempty"`
-	RichMessage any     `json:"rich_message,omitempty"`
+	InvertMedia             bool    `json:"invert_media,omitempty"`
+	Welcome                 bool    `json:"welcome,omitempty"`
+	Transcribed             bool    `json:"transcribed,omitempty"`
+	Peer                    any     `json:"peer,omitempty"`
+	ReceiverID              any     `json:"receiver_id"`
+	ID                      int32   `json:"id"`
+	Message                 *string `json:"message,omitempty"`
+	TranscriptionTimestamps []any   `json:"transcription_timestamps,omitempty"`
+	Media                   any     `json:"media,omitempty"`
+	Entities                []any   `json:"entities,omitempty"`
+	ReplyMarkup             any     `json:"reply_markup,omitempty"`
+	RichMessage             any     `json:"rich_message,omitempty"`
 }
 
 // EditMessage calls ephemeral.editMessage and returns Updates.
@@ -4306,19 +4446,21 @@ func (a *EphemeralAPI) ReportMessage(ctx context.Context, p EphemeralReportMessa
 
 // EphemeralSendMessageParams holds the parameters of ephemeral.sendMessage.
 type EphemeralSendMessageParams struct {
-	InvertMedia bool   `json:"invert_media,omitempty"`
-	Welcome     bool   `json:"welcome,omitempty"`
-	Anchor      bool   `json:"anchor,omitempty"`
-	Noforwards  bool   `json:"noforwards,omitempty"`
-	Peer        any    `json:"peer,omitempty"`
-	ReceiverID  any    `json:"receiver_id"`
-	QueryID     *int64 `json:"query_id,omitempty"`
-	Message     string `json:"message"`
-	Entities    []any  `json:"entities,omitempty"`
-	Media       any    `json:"media,omitempty"`
-	ReplyMarkup any    `json:"reply_markup,omitempty"`
-	RichMessage any    `json:"rich_message,omitempty"`
-	ReplyTo     any    `json:"reply_to,omitempty"`
+	InvertMedia             bool   `json:"invert_media,omitempty"`
+	Welcome                 bool   `json:"welcome,omitempty"`
+	Anchor                  bool   `json:"anchor,omitempty"`
+	Noforwards              bool   `json:"noforwards,omitempty"`
+	Transcribed             bool   `json:"transcribed,omitempty"`
+	Peer                    any    `json:"peer,omitempty"`
+	ReceiverID              any    `json:"receiver_id"`
+	QueryID                 *int64 `json:"query_id,omitempty"`
+	Message                 string `json:"message"`
+	TranscriptionTimestamps []any  `json:"transcription_timestamps,omitempty"`
+	Entities                []any  `json:"entities,omitempty"`
+	Media                   any    `json:"media,omitempty"`
+	ReplyMarkup             any    `json:"reply_markup,omitempty"`
+	RichMessage             any    `json:"rich_message,omitempty"`
+	ReplyTo                 any    `json:"reply_to,omitempty"`
 }
 
 // SendMessage calls ephemeral.sendMessage and returns Updates.
@@ -4541,6 +4683,19 @@ func (a *FoldersAPI) EditPeerFolders(ctx context.Context, p FoldersEditPeerFolde
 
 // FragmentAPI wraps the fragment namespace.
 type FragmentAPI struct{ c *Client }
+
+// FragmentAssignUsernameParams holds the parameters of fragment.assignUsername.
+type FragmentAssignUsernameParams struct {
+	Peer     any    `json:"peer,omitempty"`
+	Username string `json:"username"`
+}
+
+// AssignUsername calls fragment.assignUsername and returns fragment.AssignUsernameResult.
+func (a *FragmentAPI) AssignUsername(ctx context.Context, p FragmentAssignUsernameParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "fragment.assignUsername", p, &out)
+	return out, err
+}
 
 // FragmentGetCollectibleInfoParams holds the parameters of fragment.getCollectibleInfo.
 type FragmentGetCollectibleInfoParams struct {
@@ -5512,14 +5667,16 @@ func (a *MessagesAPI) EditForumTopic(ctx context.Context, p MessagesEditForumTop
 
 // MessagesEditInlineBotMessageParams holds the parameters of messages.editInlineBotMessage.
 type MessagesEditInlineBotMessageParams struct {
-	NoWebpage   bool    `json:"no_webpage,omitempty"`
-	InvertMedia bool    `json:"invert_media,omitempty"`
-	ID          any     `json:"id"`
-	Message     *string `json:"message,omitempty"`
-	Media       any     `json:"media,omitempty"`
-	ReplyMarkup any     `json:"reply_markup,omitempty"`
-	Entities    []any   `json:"entities,omitempty"`
-	RichMessage any     `json:"rich_message,omitempty"`
+	NoWebpage               bool    `json:"no_webpage,omitempty"`
+	InvertMedia             bool    `json:"invert_media,omitempty"`
+	Transcribed             bool    `json:"transcribed,omitempty"`
+	ID                      any     `json:"id"`
+	Message                 *string `json:"message,omitempty"`
+	TranscriptionTimestamps []any   `json:"transcription_timestamps,omitempty"`
+	Media                   any     `json:"media,omitempty"`
+	ReplyMarkup             any     `json:"reply_markup,omitempty"`
+	Entities                []any   `json:"entities,omitempty"`
+	RichMessage             any     `json:"rich_message,omitempty"`
 }
 
 // EditInlineBotMessage calls messages.editInlineBotMessage and returns Bool.
@@ -5545,18 +5702,20 @@ func (a *MessagesAPI) EditInlineBotMessageWidgetData(ctx context.Context, p Mess
 
 // MessagesEditMessageParams holds the parameters of messages.editMessage.
 type MessagesEditMessageParams struct {
-	NoWebpage            bool    `json:"no_webpage,omitempty"`
-	InvertMedia          bool    `json:"invert_media,omitempty"`
-	Peer                 any     `json:"peer"`
-	ID                   int32   `json:"id"`
-	Message              *string `json:"message,omitempty"`
-	Media                any     `json:"media,omitempty"`
-	ReplyMarkup          any     `json:"reply_markup,omitempty"`
-	Entities             []any   `json:"entities,omitempty"`
-	ScheduleDate         *int32  `json:"schedule_date,omitempty"`
-	ScheduleRepeatPeriod *int32  `json:"schedule_repeat_period,omitempty"`
-	QuickReplyShortcutID *int32  `json:"quick_reply_shortcut_id,omitempty"`
-	RichMessage          any     `json:"rich_message,omitempty"`
+	NoWebpage               bool    `json:"no_webpage,omitempty"`
+	InvertMedia             bool    `json:"invert_media,omitempty"`
+	Transcribed             bool    `json:"transcribed,omitempty"`
+	Peer                    any     `json:"peer"`
+	ID                      int32   `json:"id"`
+	Message                 *string `json:"message,omitempty"`
+	TranscriptionTimestamps []any   `json:"transcription_timestamps,omitempty"`
+	Media                   any     `json:"media,omitempty"`
+	ReplyMarkup             any     `json:"reply_markup,omitempty"`
+	Entities                []any   `json:"entities,omitempty"`
+	ScheduleDate            *int32  `json:"schedule_date,omitempty"`
+	ScheduleRepeatPeriod    *int32  `json:"schedule_repeat_period,omitempty"`
+	QuickReplyShortcutID    *int32  `json:"quick_reply_shortcut_id,omitempty"`
+	RichMessage             any     `json:"rich_message,omitempty"`
 }
 
 // EditMessage calls messages.editMessage and returns Updates.
@@ -7903,26 +8062,28 @@ func (a *MessagesAPI) SendInlineBotResult(ctx context.Context, p MessagesSendInl
 
 // MessagesSendMediaParams holds the parameters of messages.sendMedia.
 type MessagesSendMediaParams struct {
-	Silent                 bool   `json:"silent,omitempty"`
-	Background             bool   `json:"background,omitempty"`
-	ClearDraft             bool   `json:"clear_draft,omitempty"`
-	Noforwards             bool   `json:"noforwards,omitempty"`
-	UpdateStickersetsOrder bool   `json:"update_stickersets_order,omitempty"`
-	InvertMedia            bool   `json:"invert_media,omitempty"`
-	AllowPaidFloodskip     bool   `json:"allow_paid_floodskip,omitempty"`
-	Peer                   any    `json:"peer"`
-	ReplyTo                any    `json:"reply_to,omitempty"`
-	Media                  any    `json:"media"`
-	Message                string `json:"message"`
-	ReplyMarkup            any    `json:"reply_markup,omitempty"`
-	Entities               []any  `json:"entities,omitempty"`
-	ScheduleDate           *int32 `json:"schedule_date,omitempty"`
-	ScheduleRepeatPeriod   *int32 `json:"schedule_repeat_period,omitempty"`
-	SendAs                 any    `json:"send_as,omitempty"`
-	QuickReplyShortcut     any    `json:"quick_reply_shortcut,omitempty"`
-	Effect                 *int64 `json:"effect,omitempty"`
-	AllowPaidStars         *int64 `json:"allow_paid_stars,omitempty"`
-	SuggestedPost          any    `json:"suggested_post,omitempty"`
+	Silent                  bool   `json:"silent,omitempty"`
+	Background              bool   `json:"background,omitempty"`
+	ClearDraft              bool   `json:"clear_draft,omitempty"`
+	Noforwards              bool   `json:"noforwards,omitempty"`
+	UpdateStickersetsOrder  bool   `json:"update_stickersets_order,omitempty"`
+	InvertMedia             bool   `json:"invert_media,omitempty"`
+	AllowPaidFloodskip      bool   `json:"allow_paid_floodskip,omitempty"`
+	Transcribed             bool   `json:"transcribed,omitempty"`
+	Peer                    any    `json:"peer"`
+	ReplyTo                 any    `json:"reply_to,omitempty"`
+	Media                   any    `json:"media"`
+	Message                 string `json:"message"`
+	TranscriptionTimestamps []any  `json:"transcription_timestamps,omitempty"`
+	ReplyMarkup             any    `json:"reply_markup,omitempty"`
+	Entities                []any  `json:"entities,omitempty"`
+	ScheduleDate            *int32 `json:"schedule_date,omitempty"`
+	ScheduleRepeatPeriod    *int32 `json:"schedule_repeat_period,omitempty"`
+	SendAs                  any    `json:"send_as,omitempty"`
+	QuickReplyShortcut      any    `json:"quick_reply_shortcut,omitempty"`
+	Effect                  *int64 `json:"effect,omitempty"`
+	AllowPaidStars          *int64 `json:"allow_paid_stars,omitempty"`
+	SuggestedPost           any    `json:"suggested_post,omitempty"`
 }
 
 // SendMedia calls messages.sendMedia and returns Updates.
@@ -8559,6 +8720,7 @@ type MessagesTranslateRichMessageParams struct {
 	Text   []any   `json:"text,omitempty"`
 	ToLang string  `json:"to_lang"`
 	Tone   *string `json:"tone,omitempty"`
+	Ref    *string `json:"ref,omitempty"`
 }
 
 // TranslateRichMessage calls messages.translateRichMessage and returns messages.TranslatedRichMessage.
@@ -8575,6 +8737,7 @@ type MessagesTranslateTextParams struct {
 	Text   []any   `json:"text,omitempty"`
 	ToLang string  `json:"to_lang"`
 	Tone   *string `json:"tone,omitempty"`
+	Ref    *string `json:"ref,omitempty"`
 }
 
 // TranslateText calls messages.translateText and returns messages.TranslatedText.
@@ -9606,6 +9769,23 @@ type PaymentsGetUniqueStarGiftValueInfoParams struct {
 func (a *PaymentsAPI) GetUniqueStarGiftValueInfo(ctx context.Context, p PaymentsGetUniqueStarGiftValueInfoParams) (Object, error) {
 	var out Object
 	err := a.c.CallInto(ctx, "payments.getUniqueStarGiftValueInfo", p, &out)
+	return out, err
+}
+
+// PaymentsGetUnlistedStarGiftsParams holds the parameters of payments.getUnlistedStarGifts.
+type PaymentsGetUnlistedStarGiftsParams struct {
+	Offerable  bool    `json:"offerable,omitempty"`
+	GiftIds    []int64 `json:"gift_ids"`
+	Attributes []any   `json:"attributes,omitempty"`
+	GiftNum    *int32  `json:"gift_num,omitempty"`
+	Offset     string  `json:"offset"`
+	Limit      int32   `json:"limit"`
+}
+
+// GetUnlistedStarGifts calls payments.getUnlistedStarGifts and returns payments.UnlistedStarGifts.
+func (a *PaymentsAPI) GetUnlistedStarGifts(ctx context.Context, p PaymentsGetUnlistedStarGiftsParams) (Object, error) {
+	var out Object
+	err := a.c.CallInto(ctx, "payments.getUnlistedStarGifts", p, &out)
 	return out, err
 }
 

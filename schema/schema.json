@@ -768,7 +768,28 @@
    "tl": "account.simBindChallenge#7a0a14f5 token:string expires:int numbers:Vector<string> = account.SimBindChallenge"
   },
   {
-   "id": "0ea80490",
+   "id": "e051a698",
+   "kind": "constructor",
+   "name": "account.simBindNonce",
+   "params": [
+    {
+     "flag": null,
+     "name": "nonce",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "expires",
+     "optional": false,
+     "type": "int"
+    }
+   ],
+   "returns": "account.SimBindNonce",
+   "tl": "account.simBindNonce#e051a698 nonce:string expires:int = account.SimBindNonce"
+  },
+  {
+   "id": "061636c5",
    "kind": "constructor",
    "name": "account.simBindState",
    "params": [
@@ -808,14 +829,38 @@
      "type": "true"
     },
     {
+     "flag": "flags.6",
+     "name": "limited",
+     "optional": true,
+     "type": "true"
+    },
+    {
      "flag": "flags.3",
      "name": "until_date",
      "optional": true,
      "type": "int"
+    },
+    {
+     "flag": "flags.7",
+     "name": "prompt",
+     "optional": true,
+     "type": "SimBindPrompt"
+    },
+    {
+     "flag": "flags.8",
+     "name": "next_check",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.9",
+     "name": "last_seq",
+     "optional": true,
+     "type": "long"
     }
    ],
    "returns": "account.SimBindState",
-   "tl": "account.simBindState#ea80490 flags:# bound:flags.0?true primary:flags.1?true weak:flags.2?true required:flags.4?true restricted:flags.5?true until_date:flags.3?int = account.SimBindState"
+   "tl": "account.simBindState#61636c5 flags:# bound:flags.0?true primary:flags.1?true weak:flags.2?true required:flags.4?true restricted:flags.5?true limited:flags.6?true until_date:flags.3?int prompt:flags.7?SimBindPrompt next_check:flags.8?int last_seq:flags.9?long = account.SimBindState"
   },
   {
    "id": "4dba4501",
@@ -998,6 +1043,232 @@
    ],
    "returns": "AccountDaysTTL",
    "tl": "accountDaysTTL#b8d0afdf days:int = AccountDaysTTL"
+  },
+  {
+   "id": "32d50b38",
+   "kind": "constructor",
+   "name": "agent.models",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": null,
+     "name": "models",
+     "optional": false,
+     "type": "Vector<agent.Model>"
+    },
+    {
+     "flag": "flags.0",
+     "name": "next_offset",
+     "optional": true,
+     "type": "string"
+    }
+   ],
+   "returns": "agent.Models",
+   "tl": "agent.models#32d50b38 flags:# models:Vector<agent.Model> next_offset:flags.0?string = agent.Models"
+  },
+  {
+   "id": "784d7e10",
+   "kind": "constructor",
+   "name": "agent.providerKey",
+   "params": [
+    {
+     "flag": null,
+     "name": "provider",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "key_last4",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "date_connected",
+     "optional": false,
+     "type": "int"
+    }
+   ],
+   "returns": "agent.ProviderKey",
+   "tl": "agent.providerKey#784d7e10 provider:string key_last4:string date_connected:int = agent.ProviderKey"
+  },
+  {
+   "id": "872297f2",
+   "kind": "constructor",
+   "name": "agent.providers",
+   "params": [
+    {
+     "flag": null,
+     "name": "hash",
+     "optional": false,
+     "type": "long"
+    },
+    {
+     "flag": null,
+     "name": "providers",
+     "optional": false,
+     "type": "Vector<agent.Provider>"
+    }
+   ],
+   "returns": "agent.Providers",
+   "tl": "agent.providers#872297f2 hash:long providers:Vector<agent.Provider> = agent.Providers"
+  },
+  {
+   "id": "43f756ad",
+   "kind": "constructor",
+   "name": "agent.providersNotModified",
+   "params": [],
+   "returns": "agent.Providers",
+   "tl": "agent.providersNotModified#43f756ad = agent.Providers"
+  },
+  {
+   "id": "41ff3dd7",
+   "kind": "constructor",
+   "name": "agent.settings",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.4",
+     "name": "effort_supported",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": null,
+     "name": "keys",
+     "optional": false,
+     "type": "Vector<agent.ProviderKey>"
+    },
+    {
+     "flag": "flags.0",
+     "name": "active_provider",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.1",
+     "name": "model",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.2",
+     "name": "model_name",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.3",
+     "name": "effort",
+     "optional": true,
+     "type": "string"
+    }
+   ],
+   "returns": "agent.Settings",
+   "tl": "agent.settings#41ff3dd7 flags:# effort_supported:flags.4?true keys:Vector<agent.ProviderKey> active_provider:flags.0?string model:flags.1?string model_name:flags.2?string effort:flags.3?string = agent.Settings"
+  },
+  {
+   "id": "d5d43c2a",
+   "kind": "constructor",
+   "name": "agentModel",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.2",
+     "name": "effort_supported",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": null,
+     "name": "id",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "name",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": "flags.0",
+     "name": "description",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.1",
+     "name": "icon_emoji_id",
+     "optional": true,
+     "type": "long"
+    }
+   ],
+   "returns": "agent.Model",
+   "tl": "agentModel#d5d43c2a flags:# effort_supported:flags.2?true id:string name:string description:flags.0?string icon_emoji_id:flags.1?long = agent.Model"
+  },
+  {
+   "id": "47327c87",
+   "kind": "constructor",
+   "name": "agentProvider",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "models_searchable",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": null,
+     "name": "id",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "title",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "vendor",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "key_url",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": "flags.1",
+     "name": "icon_emoji_id",
+     "optional": true,
+     "type": "long"
+    }
+   ],
+   "returns": "agent.Provider",
+   "tl": "agentProvider#47327c87 flags:# models_searchable:flags.0?true id:string title:string vendor:string key_url:string icon_emoji_id:flags.1?long = agent.Provider"
   },
   {
    "id": "cff63ea9",
@@ -1461,6 +1732,12 @@
      "type": "#"
     },
     {
+     "flag": "flags.1",
+     "name": "sim_check_required",
+     "optional": true,
+     "type": "true"
+    },
+    {
      "flag": "flags.0",
      "name": "terms_of_service",
      "optional": true,
@@ -1468,7 +1745,7 @@
     }
    ],
    "returns": "auth.Authorization",
-   "tl": "auth.authorizationSignUpRequired#44747e9a flags:# terms_of_service:flags.0?help.TermsOfService = auth.Authorization"
+   "tl": "auth.authorizationSignUpRequired#44747e9a flags:# sim_check_required:flags.1?true terms_of_service:flags.0?help.TermsOfService = auth.Authorization"
   },
   {
    "id": "741cd3e3",
@@ -2949,7 +3226,7 @@
    "tl": "botInfo#4d8a0299 flags:# has_preview_medias:flags.6?true user_id:flags.0?long description:flags.1?string description_photo:flags.4?Photo description_document:flags.5?Document commands:flags.2?Vector<BotCommand> menu_button:flags.3?BotMenuButton privacy_policy_url:flags.7?string app_settings:flags.8?BotAppSettings verifier_settings:flags.9?BotVerifierSettings = BotInfo"
   },
   {
-   "id": "17db940b",
+   "id": "92c86cf3",
    "kind": "constructor",
    "name": "botInlineMediaResult",
    "params": [
@@ -2957,6 +3234,12 @@
      "computed": true,
      "name": "flags",
      "type": "#"
+    },
+    {
+     "flag": "flags.4",
+     "name": "transcribed",
+     "optional": true,
+     "type": "true"
     },
     {
      "flag": null,
@@ -2995,6 +3278,12 @@
      "type": "string"
     },
     {
+     "flag": "flags.5",
+     "name": "transcription_timestamps",
+     "optional": true,
+     "type": "Vector<TranscriptionTimestamp>"
+    },
+    {
      "flag": null,
      "name": "send_message",
      "optional": false,
@@ -3002,7 +3291,7 @@
     }
    ],
    "returns": "BotInlineResult",
-   "tl": "botInlineMediaResult#17db940b flags:# id:string type:string photo:flags.0?Photo document:flags.1?Document title:flags.2?string description:flags.3?string send_message:BotInlineMessage = BotInlineResult"
+   "tl": "botInlineMediaResult#92c86cf3 flags:# transcribed:flags.4?true id:string type:string photo:flags.0?Photo document:flags.1?Document title:flags.2?string description:flags.3?string transcription_timestamps:flags.5?Vector<TranscriptionTimestamp> send_message:BotInlineMessage = BotInlineResult"
   },
   {
    "id": "764cf810",
@@ -8302,7 +8591,7 @@
    "tl": "chatlists.exportedInvites#10ab6dc7 invites:Vector<ExportedChatlistInvite> chats:Vector<Chat> users:Vector<User> = chatlists.ExportedInvites"
   },
   {
-   "id": "ad253d78",
+   "id": "f1313709",
    "kind": "constructor",
    "name": "codeSettings",
    "params": [
@@ -8364,10 +8653,16 @@
      "name": "app_sandbox",
      "optional": true,
      "type": "Bool"
+    },
+    {
+     "flag": "flags.10",
+     "name": "sim_status",
+     "optional": true,
+     "type": "InputSimStatus"
     }
    ],
    "returns": "CodeSettings",
-   "tl": "codeSettings#ad253d78 flags:# allow_flashcall:flags.0?true current_number:flags.1?true allow_app_hash:flags.4?true allow_missed_call:flags.5?true allow_firebase:flags.7?true unknown_number:flags.9?true logout_tokens:flags.6?Vector<bytes> token:flags.8?string app_sandbox:flags.8?Bool = CodeSettings"
+   "tl": "codeSettings#f1313709 flags:# allow_flashcall:flags.0?true current_number:flags.1?true allow_app_hash:flags.4?true allow_missed_call:flags.5?true allow_firebase:flags.7?true unknown_number:flags.9?true logout_tokens:flags.6?Vector<bytes> token:flags.8?string app_sandbox:flags.8?Bool sim_status:flags.10?InputSimStatus = CodeSettings"
   },
   {
    "id": "8d78512a",
@@ -10331,7 +10626,7 @@
    "tl": "documentAttributeSticker#6319d612 flags:# mask:flags.1?true alt:string stickerset:InputStickerSet mask_coords:flags.0?MaskCoords = DocumentAttribute"
   },
   {
-   "id": "43c57c48",
+   "id": "34b22519",
    "kind": "constructor",
    "name": "documentAttributeVideo",
    "params": [
@@ -10393,10 +10688,16 @@
      "name": "video_codec",
      "optional": true,
      "type": "string"
+    },
+    {
+     "flag": "flags.6",
+     "name": "display_metadata",
+     "optional": true,
+     "type": "VideoMessageDisplayMetadata"
     }
    ],
    "returns": "DocumentAttribute",
-   "tl": "documentAttributeVideo#43c57c48 flags:# round_message:flags.0?true supports_streaming:flags.1?true nosound:flags.3?true duration:double w:int h:int preload_prefix_size:flags.2?int video_start_ts:flags.4?double video_codec:flags.5?string = DocumentAttribute"
+   "tl": "documentAttributeVideo#34b22519 flags:# round_message:flags.0?true supports_streaming:flags.1?true nosound:flags.3?true duration:double w:int h:int preload_prefix_size:flags.2?int video_start_ts:flags.4?double video_codec:flags.5?string display_metadata:flags.6?VideoMessageDisplayMetadata = DocumentAttribute"
   },
   {
    "id": "36f8c871",
@@ -11254,7 +11555,7 @@
    "tl": "ephemeral.welcomeMessagesNotModified#59ffdb31 = ephemeral.WelcomeMessages"
   },
   {
-   "id": "dd27bee9",
+   "id": "fb9b5858",
    "kind": "constructor",
    "name": "ephemeralMessage",
    "params": [
@@ -11284,6 +11585,12 @@
     {
      "flag": "flags.12",
      "name": "noforwards",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.13",
+     "name": "transcribed",
      "optional": true,
      "type": "true"
     },
@@ -11330,6 +11637,12 @@
      "type": "string"
     },
     {
+     "flag": "flags.14",
+     "name": "transcription_timestamps",
+     "optional": true,
+     "type": "Vector<TranscriptionTimestamp>"
+    },
+    {
      "flag": "flags.2",
      "name": "entities",
      "optional": true,
@@ -11373,7 +11686,7 @@
     }
    ],
    "returns": "EphemeralMessage",
-   "tl": "ephemeralMessage#dd27bee9 flags:# out:flags.0?true welcome_template:flags.5?true invert_media:flags.7?true noforwards:flags.12?true id:int from_id:Peer peer_id:flags.9?Peer receiver_id:long top_msg_id:flags.1?int date:int message:string entities:flags.2?Vector<MessageEntity> media:flags.3?MessageMedia reply_markup:flags.4?ReplyMarkup reply_to:flags.6?MessageReplyHeader rich_message:flags.8?RichMessage chat_instance:flags.10?long anchor_msg_id:flags.11?int = EphemeralMessage"
+   "tl": "ephemeralMessage#fb9b5858 flags:# out:flags.0?true welcome_template:flags.5?true invert_media:flags.7?true noforwards:flags.12?true transcribed:flags.13?true id:int from_id:Peer peer_id:flags.9?Peer receiver_id:long top_msg_id:flags.1?int date:int message:string transcription_timestamps:flags.14?Vector<TranscriptionTimestamp> entities:flags.2?Vector<MessageEntity> media:flags.3?MessageMedia reply_markup:flags.4?ReplyMarkup reply_to:flags.6?MessageReplyHeader rich_message:flags.8?RichMessage chat_instance:flags.10?long anchor_msg_id:flags.11?int = EphemeralMessage"
   },
   {
    "id": "c4b9f9bb",
@@ -12213,10 +12526,80 @@
    "tl": "foundStory#e87acbc0 peer:Peer story:StoryItem = FoundStory"
   },
   {
-   "id": "6ebdff91",
+   "id": "5097fa34",
+   "kind": "constructor",
+   "name": "fragment.assignUsernameResultAssigned",
+   "params": [],
+   "returns": "fragment.AssignUsernameResult",
+   "tl": "fragment.assignUsernameResultAssigned#5097fa34 = fragment.AssignUsernameResult"
+  },
+  {
+   "id": "f70de2b1",
+   "kind": "constructor",
+   "name": "fragment.assignUsernameResultWallet",
+   "params": [
+    {
+     "flag": null,
+     "name": "nft_address",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "payload",
+     "optional": false,
+     "type": "bytes"
+    },
+    {
+     "flag": null,
+     "name": "amount",
+     "optional": false,
+     "type": "long"
+    }
+   ],
+   "returns": "fragment.AssignUsernameResult",
+   "tl": "fragment.assignUsernameResultWallet#f70de2b1 nft_address:string payload:bytes amount:long = fragment.AssignUsernameResult"
+  },
+  {
+   "id": "6269af9f",
    "kind": "constructor",
    "name": "fragment.collectibleInfo",
    "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "bot_allowed",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.4",
+     "name": "is_assigned_to_my_wallet",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.1",
+     "name": "backdrop",
+     "optional": true,
+     "type": "ShareThemeBackdropOption"
+    },
+    {
+     "flag": "flags.2",
+     "name": "assigned_to",
+     "optional": true,
+     "type": "Peer"
+    },
+    {
+     "flag": "flags.3",
+     "name": "owner_address",
+     "optional": true,
+     "type": "string"
+    },
     {
      "flag": null,
      "name": "purchase_date",
@@ -12252,10 +12635,22 @@
      "name": "url",
      "optional": false,
      "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "chats",
+     "optional": false,
+     "type": "Vector<Chat>"
+    },
+    {
+     "flag": null,
+     "name": "users",
+     "optional": false,
+     "type": "Vector<User>"
     }
    ],
    "returns": "fragment.CollectibleInfo",
-   "tl": "fragment.collectibleInfo#6ebdff91 purchase_date:int currency:string amount:long crypto_currency:string crypto_amount:long url:string = fragment.CollectibleInfo"
+   "tl": "fragment.collectibleInfo#6269af9f flags:# bot_allowed:flags.0?true is_assigned_to_my_wallet:flags.4?true backdrop:flags.1?ShareThemeBackdropOption assigned_to:flags.2?Peer owner_address:flags.3?string purchase_date:int currency:string amount:long crypto_currency:string crypto_amount:long url:string chats:Vector<Chat> users:Vector<User> = fragment.CollectibleInfo"
   },
   {
    "id": "bdf9653b",
@@ -14860,7 +15255,7 @@
    "tl": "inputBotInlineResult#88bf9319 flags:# id:string type:string title:flags.1?string description:flags.2?string url:flags.3?string thumb:flags.4?InputWebDocument content:flags.5?InputWebDocument send_message:InputBotInlineMessage = InputBotInlineResult"
   },
   {
-   "id": "fff8fdc4",
+   "id": "61fe255a",
    "kind": "constructor",
    "name": "inputBotInlineResultDocument",
    "params": [
@@ -14868,6 +15263,12 @@
      "computed": true,
      "name": "flags",
      "type": "#"
+    },
+    {
+     "flag": "flags.3",
+     "name": "transcribed",
+     "optional": true,
+     "type": "true"
     },
     {
      "flag": null,
@@ -14894,6 +15295,12 @@
      "type": "string"
     },
     {
+     "flag": "flags.4",
+     "name": "transcription_timestamps",
+     "optional": true,
+     "type": "Vector<TranscriptionTimestamp>"
+    },
+    {
      "flag": null,
      "name": "document",
      "optional": false,
@@ -14907,7 +15314,7 @@
     }
    ],
    "returns": "InputBotInlineResult",
-   "tl": "inputBotInlineResultDocument#fff8fdc4 flags:# id:string type:string title:flags.1?string description:flags.2?string document:InputDocument send_message:InputBotInlineMessage = InputBotInlineResult"
+   "tl": "inputBotInlineResultDocument#61fe255a flags:# transcribed:flags.3?true id:string type:string title:flags.1?string description:flags.2?string transcription_timestamps:flags.4?Vector<TranscriptionTimestamp> document:InputDocument send_message:InputBotInlineMessage = InputBotInlineResult"
   },
   {
    "id": "4fa417f2",
@@ -19580,6 +19987,56 @@
    "tl": "inputSimBindDiagnosticSubscription#24ece61c flags:# subscription_id:int slot_index:flags.0?int sim_state:flags.1?int home_mcc_mnc:flags.2?string = InputSimBindDiagnosticSubscription"
   },
   {
+   "id": "6b3c7f34",
+   "kind": "constructor",
+   "name": "inputSimEnvironment",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "wifi",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.1",
+     "name": "cellular",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.2",
+     "name": "vpn",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.3",
+     "name": "roaming",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.4",
+     "name": "airplane",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.5",
+     "name": "network_mcc_mnc",
+     "optional": true,
+     "type": "string"
+    }
+   ],
+   "returns": "InputSimEnvironment",
+   "tl": "inputSimEnvironment#6b3c7f34 flags:# wifi:flags.0?true cellular:flags.1?true vpn:flags.2?true roaming:flags.3?true airplane:flags.4?true network_mcc_mnc:flags.5?string = InputSimEnvironment"
+  },
+  {
    "id": "aa73cfff",
    "kind": "constructor",
    "name": "inputSimInfo",
@@ -19616,6 +20073,166 @@
    ],
    "returns": "InputSimInfo",
    "tl": "inputSimInfo#aa73cfff flags:# ambiguous:flags.1?true subscription_id:flags.0?int carrier:flags.2?string ios_token:flags.3?string = InputSimInfo"
+  },
+  {
+   "id": "7af0f2ff",
+   "kind": "constructor",
+   "name": "inputSimSlot",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.1",
+     "name": "embedded",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.4",
+     "name": "number_readable",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.5",
+     "name": "number_matches",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.6",
+     "name": "data_default",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": null,
+     "name": "slot_index",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": "flags.7",
+     "name": "sim_state",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.0",
+     "name": "subscription_id",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.2",
+     "name": "home_mcc_mnc",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.3",
+     "name": "carrier",
+     "optional": true,
+     "type": "string"
+    }
+   ],
+   "returns": "InputSimSlot",
+   "tl": "inputSimSlot#7af0f2ff flags:# embedded:flags.1?true number_readable:flags.4?true number_matches:flags.5?true data_default:flags.6?true slot_index:int sim_state:flags.7?int subscription_id:flags.0?int home_mcc_mnc:flags.2?string carrier:flags.3?string = InputSimSlot"
+  },
+  {
+   "id": "becc02d8",
+   "kind": "constructor",
+   "name": "inputSimStatus",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "fresh",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.2",
+     "name": "ambiguous",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.8",
+     "name": "permission_prompted",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": null,
+     "name": "status",
+     "optional": false,
+     "type": "SimMatchStatus"
+    },
+    {
+     "flag": null,
+     "name": "trigger",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "seq",
+     "optional": false,
+     "type": "long"
+    },
+    {
+     "flag": null,
+     "name": "check_date",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": "flags.1",
+     "name": "matched_subscription_id",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.3",
+     "name": "slots",
+     "optional": true,
+     "type": "Vector<InputSimSlot>"
+    },
+    {
+     "flag": "flags.4",
+     "name": "active_subscription_count",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.5",
+     "name": "env",
+     "optional": true,
+     "type": "InputSimEnvironment"
+    },
+    {
+     "flag": "flags.6",
+     "name": "ios_auth_status",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.7",
+     "name": "ios_hint",
+     "optional": true,
+     "type": "string"
+    }
+   ],
+   "returns": "InputSimStatus",
+   "tl": "inputSimStatus#becc02d8 flags:# fresh:flags.0?true ambiguous:flags.2?true permission_prompted:flags.8?true status:SimMatchStatus trigger:string seq:long check_date:int matched_subscription_id:flags.1?int slots:flags.3?Vector<InputSimSlot> active_subscription_count:flags.4?int env:flags.5?InputSimEnvironment ios_auth_status:flags.6?string ios_hint:flags.7?string = InputSimStatus"
   },
   {
    "id": "1cc6e91f",
@@ -21659,7 +22276,7 @@
    "tl": "mediaAreaWeather#49a6549c coordinates:MediaAreaCoordinates emoji:string temperature_c:double color:int = MediaArea"
   },
   {
-   "id": "7600b9d3",
+   "id": "f901a47e",
    "kind": "constructor",
    "name": "message",
    "params": [
@@ -21764,6 +22381,12 @@
      "type": "true"
     },
     {
+     "flag": "flags2.14",
+     "name": "transcribed",
+     "optional": true,
+     "type": "true"
+    },
+    {
      "flag": null,
      "name": "id",
      "optional": false,
@@ -21840,6 +22463,12 @@
      "name": "message",
      "optional": false,
      "type": "string"
+    },
+    {
+     "flag": "flags2.15",
+     "name": "transcription_timestamps",
+     "optional": true,
+     "type": "Vector<TranscriptionTimestamp>"
     },
     {
      "flag": "flags.9",
@@ -21969,7 +22598,7 @@
     }
    ],
    "returns": "Message",
-   "tl": "message#7600b9d3 flags:# out:flags.1?true mentioned:flags.4?true media_unread:flags.5?true silent:flags.13?true post:flags.14?true from_scheduled:flags.18?true legacy:flags.19?true edit_hide:flags.21?true pinned:flags.24?true noforwards:flags.26?true invert_media:flags.27?true flags2:# offline:flags2.1?true video_processing_pending:flags2.4?true paid_suggested_post_stars:flags2.8?true paid_suggested_post_ton:flags2.9?true id:int from_id:flags.8?Peer from_boosts_applied:flags.29?int from_rank:flags2.12?string peer_id:Peer saved_peer_id:flags.28?Peer fwd_from:flags.2?MessageFwdHeader via_bot_id:flags.11?long via_business_bot_id:flags2.0?long guestchat_via_from:flags2.19?Peer reply_to:flags.3?MessageReplyHeader date:int message:string media:flags.9?MessageMedia reply_markup:flags.6?ReplyMarkup entities:flags.7?Vector<MessageEntity> views:flags.10?int forwards:flags.10?int replies:flags.23?MessageReplies edit_date:flags.15?int post_author:flags.16?string grouped_id:flags.17?long reactions:flags.20?MessageReactions restriction_reason:flags.22?Vector<RestrictionReason> ttl_period:flags.25?int quick_reply_shortcut_id:flags.30?int effect:flags2.2?long factcheck:flags2.3?FactCheck report_delivery_until_date:flags2.5?int paid_message_stars:flags2.6?long suggested_post:flags2.7?SuggestedPost schedule_repeat_period:flags2.10?int summary_from_language:flags2.11?string rich_message:flags2.13?RichMessage = Message"
+   "tl": "message#f901a47e flags:# out:flags.1?true mentioned:flags.4?true media_unread:flags.5?true silent:flags.13?true post:flags.14?true from_scheduled:flags.18?true legacy:flags.19?true edit_hide:flags.21?true pinned:flags.24?true noforwards:flags.26?true invert_media:flags.27?true flags2:# offline:flags2.1?true video_processing_pending:flags2.4?true paid_suggested_post_stars:flags2.8?true paid_suggested_post_ton:flags2.9?true transcribed:flags2.14?true id:int from_id:flags.8?Peer from_boosts_applied:flags.29?int from_rank:flags2.12?string peer_id:Peer saved_peer_id:flags.28?Peer fwd_from:flags.2?MessageFwdHeader via_bot_id:flags.11?long via_business_bot_id:flags2.0?long guestchat_via_from:flags2.19?Peer reply_to:flags.3?MessageReplyHeader date:int message:string transcription_timestamps:flags2.15?Vector<TranscriptionTimestamp> media:flags.9?MessageMedia reply_markup:flags.6?ReplyMarkup entities:flags.7?Vector<MessageEntity> views:flags.10?int forwards:flags.10?int replies:flags.23?MessageReplies edit_date:flags.15?int post_author:flags.16?string grouped_id:flags.17?long reactions:flags.20?MessageReactions restriction_reason:flags.22?Vector<RestrictionReason> ttl_period:flags.25?int quick_reply_shortcut_id:flags.30?int effect:flags2.2?long factcheck:flags2.3?FactCheck report_delivery_until_date:flags2.5?int paid_message_stars:flags2.6?long suggested_post:flags2.7?SuggestedPost schedule_repeat_period:flags2.10?int summary_from_language:flags2.11?string rich_message:flags2.13?RichMessage = Message"
   },
   {
    "id": "cc02aa6d",
@@ -28651,7 +29280,7 @@
    "tl": "messages.stickersNotModified#f1749a22 = messages.Stickers"
   },
   {
-   "id": "cfb9d957",
+   "id": "1f38da69",
    "kind": "constructor",
    "name": "messages.transcribedAudio",
    "params": [
@@ -28689,10 +29318,16 @@
      "name": "trial_remains_until_date",
      "optional": true,
      "type": "int"
+    },
+    {
+     "flag": "flags.2",
+     "name": "timestamps",
+     "optional": true,
+     "type": "Vector<TranscriptionTimestamp>"
     }
    ],
    "returns": "messages.TranscribedAudio",
-   "tl": "messages.transcribedAudio#cfb9d957 flags:# pending:flags.0?true transcription_id:long text:string trial_remains_num:flags.1?int trial_remains_until_date:flags.1?int = messages.TranscribedAudio"
+   "tl": "messages.transcribedAudio#1f38da69 flags:# pending:flags.0?true transcription_id:long text:string trial_remains_num:flags.1?int trial_remains_until_date:flags.1?int timestamps:flags.2?Vector<TranscriptionTimestamp> = messages.TranscribedAudio"
   },
   {
    "id": "33db32f8",
@@ -31683,7 +32318,7 @@
    "tl": "payments.paymentVerificationNeeded#d8411139 url:string = payments.PaymentResult"
   },
   {
-   "id": "947a12df",
+   "id": "4f4956e5",
    "kind": "constructor",
    "name": "payments.resaleStarGifts",
    "params": [
@@ -31735,6 +32370,12 @@
      "type": "Vector<StarGiftAttributeCounter>"
     },
     {
+     "flag": "flags.3",
+     "name": "unlisted_count",
+     "optional": true,
+     "type": "int"
+    },
+    {
      "flag": null,
      "name": "users",
      "optional": false,
@@ -31742,7 +32383,7 @@
     }
    ],
    "returns": "payments.ResaleStarGifts",
-   "tl": "payments.resaleStarGifts#947a12df flags:# count:int gifts:Vector<StarGift> next_offset:flags.0?string attributes:flags.1?Vector<StarGiftAttribute> attributes_hash:flags.1?long chats:Vector<Chat> counters:flags.2?Vector<StarGiftAttributeCounter> users:Vector<User> = payments.ResaleStarGifts"
+   "tl": "payments.resaleStarGifts#4f4956e5 flags:# count:int gifts:Vector<StarGift> next_offset:flags.0?string attributes:flags.1?Vector<StarGiftAttribute> attributes_hash:flags.1?long chats:Vector<Chat> counters:flags.2?Vector<StarGiftAttributeCounter> unlisted_count:flags.3?int users:Vector<User> = payments.ResaleStarGifts"
   },
   {
    "id": "fb8fe43c",
@@ -32570,6 +33211,50 @@
    ],
    "returns": "payments.UniqueStarGiftValueInfo",
    "tl": "payments.uniqueStarGiftValueInfo#512fe446 flags:# last_sale_on_fragment:flags.1?true value_is_average:flags.6?true currency:string value:long initial_sale_date:int initial_sale_stars:long initial_sale_price:long last_sale_date:flags.0?int last_sale_price:flags.0?long floor_price:flags.2?long average_price:flags.3?long listed_count:flags.4?int fragment_listed_count:flags.5?int fragment_listed_url:flags.5?string = payments.UniqueStarGiftValueInfo"
+  },
+  {
+   "id": "ff089caa",
+   "kind": "constructor",
+   "name": "payments.unlistedStarGifts",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": null,
+     "name": "count",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": null,
+     "name": "gifts",
+     "optional": false,
+     "type": "Vector<StarGift>"
+    },
+    {
+     "flag": "flags.0",
+     "name": "next_offset",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "chats",
+     "optional": false,
+     "type": "Vector<Chat>"
+    },
+    {
+     "flag": null,
+     "name": "users",
+     "optional": false,
+     "type": "Vector<User>"
+    }
+   ],
+   "returns": "payments.UnlistedStarGifts",
+   "tl": "payments.unlistedStarGifts#ff089caa flags:# count:int gifts:Vector<StarGift> next_offset:flags.0?string chats:Vector<Chat> users:Vector<User> = payments.UnlistedStarGifts"
   },
   {
    "id": "d1451883",
@@ -35562,6 +36247,39 @@
    "tl": "recentStory#711d692d flags:# live:flags.0?true max_id:flags.1?int = RecentStory"
   },
   {
+   "id": "2dc04837",
+   "kind": "constructor",
+   "name": "rect",
+   "params": [
+    {
+     "flag": null,
+     "name": "x",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": null,
+     "name": "y",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": null,
+     "name": "w",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": null,
+     "name": "h",
+     "optional": false,
+     "type": "int"
+    }
+   ],
+   "returns": "Rect",
+   "tl": "rect#2dc04837 x:int y:int w:int h:int = Rect"
+  },
+  {
    "id": "b2b15770",
    "kind": "constructor",
    "name": "replyInlineMarkup",
@@ -37678,6 +38396,78 @@
    "tl": "shippingOption#b6213cdf id:string title:string prices:Vector<LabeledPrice> = ShippingOption"
   },
   {
+   "id": "6c329f87",
+   "kind": "constructor",
+   "name": "simBindPromptBind",
+   "params": [],
+   "returns": "SimBindPrompt",
+   "tl": "simBindPromptBind#6c329f87 = SimBindPrompt"
+  },
+  {
+   "id": "22e0aff0",
+   "kind": "constructor",
+   "name": "simBindPromptPermission",
+   "params": [],
+   "returns": "SimBindPrompt",
+   "tl": "simBindPromptPermission#22e0aff0 = SimBindPrompt"
+  },
+  {
+   "id": "dd3bb089",
+   "kind": "constructor",
+   "name": "simBindPromptWarning",
+   "params": [],
+   "returns": "SimBindPrompt",
+   "tl": "simBindPromptWarning#dd3bb089 = SimBindPrompt"
+  },
+  {
+   "id": "52a9fe38",
+   "kind": "constructor",
+   "name": "simMatchStatusMatched",
+   "params": [],
+   "returns": "SimMatchStatus",
+   "tl": "simMatchStatusMatched#52a9fe38 = SimMatchStatus"
+  },
+  {
+   "id": "02f20488",
+   "kind": "constructor",
+   "name": "simMatchStatusNoNumberOnSim",
+   "params": [],
+   "returns": "SimMatchStatus",
+   "tl": "simMatchStatusNoNumberOnSim#2f20488 = SimMatchStatus"
+  },
+  {
+   "id": "0bdca781",
+   "kind": "constructor",
+   "name": "simMatchStatusNoPermission",
+   "params": [],
+   "returns": "SimMatchStatus",
+   "tl": "simMatchStatusNoPermission#bdca781 = SimMatchStatus"
+  },
+  {
+   "id": "6441a024",
+   "kind": "constructor",
+   "name": "simMatchStatusNumberMismatch",
+   "params": [],
+   "returns": "SimMatchStatus",
+   "tl": "simMatchStatusNumberMismatch#6441a024 = SimMatchStatus"
+  },
+  {
+   "id": "82b28db6",
+   "kind": "constructor",
+   "name": "simMatchStatusSimMissing",
+   "params": [],
+   "returns": "SimMatchStatus",
+   "tl": "simMatchStatusSimMissing#82b28db6 = SimMatchStatus"
+  },
+  {
+   "id": "371baa0c",
+   "kind": "constructor",
+   "name": "simMatchStatusUnsupported",
+   "params": [],
+   "returns": "SimMatchStatus",
+   "tl": "simMatchStatusUnsupported#371baa0c = SimMatchStatus"
+  },
+  {
    "id": "e6a1eeb8",
    "kind": "constructor",
    "name": "smsJob",
@@ -38817,7 +39607,7 @@
    "tl": "starGiftCollection#9d6b13b0 flags:# collection_id:int title:string icon:flags.0?Document gifts_count:int hash:long = StarGiftCollection"
   },
   {
-   "id": "87214192",
+   "id": "c6f3afb3",
    "kind": "constructor",
    "name": "starGiftUnique",
    "params": [
@@ -39017,10 +39807,16 @@
      "name": "craft_chance_permille",
      "optional": true,
      "type": "int"
+    },
+    {
+     "flag": "flags.22",
+     "name": "value_week_ago_usd_amount",
+     "optional": true,
+     "type": "long"
     }
    ],
    "returns": "StarGift",
-   "tl": "starGiftUnique#87214192 flags:# require_premium:flags.6?true resale_ton_only:flags.7?true theme_available:flags.9?true burned:flags.14?true crafted:flags.15?true onchain_sale:flags.17?true fixed_sale:flags.19?true my_sale:flags.21?true offer_min_amount:flags.18?long fee_bps:flags.20?int id:long gift_id:long title:string slug:string num:int owner_id:flags.0?Peer owner_name:flags.1?string owner_address:flags.2?string attributes:Vector<StarGiftAttribute> availability_issued:int availability_total:int gift_address:flags.3?string resell_amount:flags.4?Vector<StarsAmount> released_by:flags.5?Peer value_amount:flags.8?long value_currency:flags.8?string value_usd_amount:flags.8?long theme_peer:flags.10?Peer peer_color:flags.11?PeerColor host_id:flags.12?Peer offer_min_stars:flags.13?int craft_chance_permille:flags.16?int = StarGift"
+   "tl": "starGiftUnique#c6f3afb3 flags:# require_premium:flags.6?true resale_ton_only:flags.7?true theme_available:flags.9?true burned:flags.14?true crafted:flags.15?true onchain_sale:flags.17?true fixed_sale:flags.19?true my_sale:flags.21?true offer_min_amount:flags.18?long fee_bps:flags.20?int id:long gift_id:long title:string slug:string num:int owner_id:flags.0?Peer owner_name:flags.1?string owner_address:flags.2?string attributes:Vector<StarGiftAttribute> availability_issued:int availability_total:int gift_address:flags.3?string resell_amount:flags.4?Vector<StarsAmount> released_by:flags.5?Peer value_amount:flags.8?long value_currency:flags.8?string value_usd_amount:flags.8?long theme_peer:flags.10?Peer peer_color:flags.11?PeerColor host_id:flags.12?Peer offer_min_stars:flags.13?int craft_chance_permille:flags.16?int value_week_ago_usd_amount:flags.22?long = StarGift"
   },
   {
    "id": "99ea331d",
@@ -42888,12 +43684,48 @@
    "tl": "transcriptionModel#c16f15 document:Document languages:Vector<string> version:int = TranscriptionModel"
   },
   {
+   "id": "0c1032f2",
+   "kind": "constructor",
+   "name": "transcriptionTimestamp",
+   "params": [
+    {
+     "flag": null,
+     "name": "offset",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": null,
+     "name": "time_ms",
+     "optional": false,
+     "type": "int"
+    }
+   ],
+   "returns": "TranscriptionTimestamp",
+   "tl": "transcriptionTimestamp#c1032f2 offset:int time_ms:int = TranscriptionTimestamp"
+  },
+  {
    "id": "3fedd339",
    "kind": "constructor",
    "name": "true",
    "params": [],
    "returns": "True",
    "tl": "true#3fedd339 = True"
+  },
+  {
+   "id": "ba97db77",
+   "kind": "constructor",
+   "name": "updateAgentSettings",
+   "params": [
+    {
+     "flag": null,
+     "name": "settings",
+     "optional": false,
+     "type": "agent.Settings"
+    }
+   ],
+   "returns": "Update",
+   "tl": "updateAgentSettings#ba97db77 settings:agent.Settings = Update"
   },
   {
    "id": "8c0f91fb",
@@ -44167,7 +44999,7 @@
    "tl": "updateChannelReadMessagesContents#25f324f7 flags:# channel_id:long top_msg_id:flags.0?int saved_peer_id:flags.1?Peer messages:Vector<int> = Update"
   },
   {
-   "id": "0f4e4e5a",
+   "id": "54dec275",
    "kind": "constructor",
    "name": "updateChannelTooLong",
    "params": [
@@ -44199,10 +45031,28 @@
      "name": "last_msg_date",
      "optional": true,
      "type": "int"
+    },
+    {
+     "flag": "flags.2",
+     "name": "last_message",
+     "optional": true,
+     "type": "Message"
+    },
+    {
+     "flag": "flags.3",
+     "name": "read_inbox_max_id",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": "flags.3",
+     "name": "read_outbox_max_id",
+     "optional": true,
+     "type": "int"
     }
    ],
    "returns": "Update",
-   "tl": "updateChannelTooLong#f4e4e5a flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int = Update"
+   "tl": "updateChannelTooLong#54dec275 flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int last_message:flags.2?Message read_inbox_max_id:flags.3?int read_outbox_max_id:flags.3?int = Update"
   },
   {
    "id": "8c88c923",
@@ -44706,6 +45556,50 @@
    ],
    "returns": "Update",
    "tl": "updateDeleteMessages#a20db0e5 messages:Vector<int> pts:int pts_count:int = Update"
+  },
+  {
+   "id": "a1e909fc",
+   "kind": "constructor",
+   "name": "updateDeleteMessagesUpTo",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": null,
+     "name": "peer",
+     "optional": false,
+     "type": "Peer"
+    },
+    {
+     "flag": "flags.0",
+     "name": "top_msg_id",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": null,
+     "name": "max_id",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": null,
+     "name": "pts",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": null,
+     "name": "pts_count",
+     "optional": false,
+     "type": "int"
+    }
+   ],
+   "returns": "Update",
+   "tl": "updateDeleteMessagesUpTo#a1e909fc flags:# peer:Peer top_msg_id:flags.0?int max_id:int pts:int pts_count:int = Update"
   },
   {
    "id": "53e6f1ec",
@@ -47793,7 +48687,7 @@
    "tl": "updateTheme#8216fba3 theme:Theme = Update"
   },
   {
-   "id": "0084cd5a",
+   "id": "efbae50e",
    "kind": "constructor",
    "name": "updateTranscribedAudio",
    "params": [
@@ -47831,13 +48725,19 @@
      "name": "text",
      "optional": false,
      "type": "string"
+    },
+    {
+     "flag": "flags.1",
+     "name": "timestamps",
+     "optional": true,
+     "type": "Vector<TranscriptionTimestamp>"
     }
    ],
    "returns": "Update",
-   "tl": "updateTranscribedAudio#84cd5a flags:# pending:flags.0?true peer:Peer msg_id:int transcription_id:long text:string = Update"
+   "tl": "updateTranscribedAudio#efbae50e flags:# pending:flags.0?true peer:Peer msg_id:int transcription_id:long text:string timestamps:flags.1?Vector<TranscriptionTimestamp> = Update"
   },
   {
-   "id": "734c2e7b",
+   "id": "c989bb31",
    "kind": "constructor",
    "name": "updateTranscribedAudioFile",
    "params": [
@@ -47863,10 +48763,16 @@
      "name": "text",
      "optional": false,
      "type": "string"
+    },
+    {
+     "flag": "flags.1",
+     "name": "timestamps",
+     "optional": true,
+     "type": "Vector<TranscriptionTimestamp>"
     }
    ],
    "returns": "Update",
-   "tl": "updateTranscribedAudioFile#734c2e7b flags:# pending:flags.0?true transcription_id:long text:string = Update"
+   "tl": "updateTranscribedAudioFile#c989bb31 flags:# pending:flags.0?true transcription_id:long text:string timestamps:flags.1?Vector<TranscriptionTimestamp> = Update"
   },
   {
    "id": "20529438",
@@ -49965,6 +50871,214 @@
    "tl": "users.usersSlice#315a4974 count:int users:Vector<User> = users.Users"
   },
   {
+   "id": "d42e08eb",
+   "kind": "constructor",
+   "name": "videoMessageDisplayMetadata",
+   "params": [
+    {
+     "flag": null,
+     "name": "events",
+     "optional": false,
+     "type": "Vector<VideoMessageTrackEvent>"
+    }
+   ],
+   "returns": "VideoMessageDisplayMetadata",
+   "tl": "videoMessageDisplayMetadata#d42e08eb events:Vector<VideoMessageTrackEvent> = VideoMessageDisplayMetadata"
+  },
+  {
+   "id": "c5f46c2a",
+   "kind": "constructor",
+   "name": "videoMessageMappedTrack",
+   "params": [
+    {
+     "flag": null,
+     "name": "rect",
+     "optional": false,
+     "type": "Rect"
+    }
+   ],
+   "returns": "VideoMessageMappedTrack",
+   "tl": "videoMessageMappedTrack#c5f46c2a rect:Rect = VideoMessageMappedTrack"
+  },
+  {
+   "id": "eb155c78",
+   "kind": "constructor",
+   "name": "videoMessageShapeCircle",
+   "params": [],
+   "returns": "VideoMessageShape",
+   "tl": "videoMessageShapeCircle#eb155c78 = VideoMessageShape"
+  },
+  {
+   "id": "db716a17",
+   "kind": "constructor",
+   "name": "videoMessageShapeHeart",
+   "params": [],
+   "returns": "VideoMessageShape",
+   "tl": "videoMessageShapeHeart#db716a17 = VideoMessageShape"
+  },
+  {
+   "id": "3f7eac83",
+   "kind": "constructor",
+   "name": "videoMessageShapeHexagon",
+   "params": [],
+   "returns": "VideoMessageShape",
+   "tl": "videoMessageShapeHexagon#3f7eac83 = VideoMessageShape"
+  },
+  {
+   "id": "e7d6141a",
+   "kind": "constructor",
+   "name": "videoMessageShapeSquircle",
+   "params": [],
+   "returns": "VideoMessageShape",
+   "tl": "videoMessageShapeSquircle#e7d6141a = VideoMessageShape"
+  },
+  {
+   "id": "bf7291fb",
+   "kind": "constructor",
+   "name": "videoMessageTrackEvent",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "instant",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": null,
+     "name": "pts",
+     "optional": false,
+     "type": "long"
+    },
+    {
+     "flag": null,
+     "name": "data",
+     "optional": false,
+     "type": "VideoMessageTrackEventData"
+    }
+   ],
+   "returns": "VideoMessageTrackEvent",
+   "tl": "videoMessageTrackEvent#bf7291fb flags:# instant:flags.0?true pts:long data:VideoMessageTrackEventData = VideoMessageTrackEvent"
+  },
+  {
+   "id": "5617ad8a",
+   "kind": "constructor",
+   "name": "videoMessageTrackEventDataLayout",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "swapped",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.1",
+     "name": "pip",
+     "optional": true,
+     "type": "true"
+    }
+   ],
+   "returns": "VideoMessageTrackEventData",
+   "tl": "videoMessageTrackEventDataLayout#5617ad8a flags:# swapped:flags.0?true pip:flags.1?true = VideoMessageTrackEventData"
+  },
+  {
+   "id": "2423aeb9",
+   "kind": "constructor",
+   "name": "videoMessageTrackEventDataPipCorner",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "left",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.1",
+     "name": "bottom",
+     "optional": true,
+     "type": "true"
+    }
+   ],
+   "returns": "VideoMessageTrackEventData",
+   "tl": "videoMessageTrackEventDataPipCorner#2423aeb9 flags:# left:flags.0?true bottom:flags.1?true = VideoMessageTrackEventData"
+  },
+  {
+   "id": "d0f23e7c",
+   "kind": "constructor",
+   "name": "videoMessageTrackEventDataPipMove",
+   "params": [
+    {
+     "flag": null,
+     "name": "x",
+     "optional": false,
+     "type": "int"
+    },
+    {
+     "flag": null,
+     "name": "y",
+     "optional": false,
+     "type": "int"
+    }
+   ],
+   "returns": "VideoMessageTrackEventData",
+   "tl": "videoMessageTrackEventDataPipMove#d0f23e7c x:int y:int = VideoMessageTrackEventData"
+  },
+  {
+   "id": "1792bf72",
+   "kind": "constructor",
+   "name": "videoMessageTrackEventDataShape",
+   "params": [
+    {
+     "flag": null,
+     "name": "shape",
+     "optional": false,
+     "type": "VideoMessageShape"
+    }
+   ],
+   "returns": "VideoMessageTrackEventData",
+   "tl": "videoMessageTrackEventDataShape#1792bf72 shape:VideoMessageShape = VideoMessageTrackEventData"
+  },
+  {
+   "id": "eca706e7",
+   "kind": "constructor",
+   "name": "videoMessageTrackEventDataTrackMap",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": null,
+     "name": "primary",
+     "optional": false,
+     "type": "VideoMessageMappedTrack"
+    },
+    {
+     "flag": "flags.0",
+     "name": "secondary",
+     "optional": true,
+     "type": "VideoMessageMappedTrack"
+    }
+   ],
+   "returns": "VideoMessageTrackEventData",
+   "tl": "videoMessageTrackEventDataTrackMap#eca706e7 flags:# primary:VideoMessageMappedTrack secondary:flags.0?VideoMessageMappedTrack = VideoMessageTrackEventData"
+  },
+  {
    "id": "de33b094",
    "kind": "constructor",
    "name": "videoSize",
@@ -50252,7 +51366,7 @@
    "tl": "wallPaperSettings#372efcd0 flags:# blur:flags.1?true motion:flags.2?true background_color:flags.0?int second_background_color:flags.4?int third_background_color:flags.5?int fourth_background_color:flags.6?int intensity:flags.3?int rotation:flags.4?int emoticon:flags.7?string = WallPaperSettings"
   },
   {
-   "id": "8ed043b1",
+   "id": "20876ce1",
    "kind": "constructor",
    "name": "wallet.card",
    "params": [
@@ -50284,10 +51398,22 @@
      "name": "balance",
      "optional": false,
      "type": "long"
+    },
+    {
+     "flag": "flags.2",
+     "name": "staked_balance",
+     "optional": true,
+     "type": "long"
+    },
+    {
+     "flag": "flags.3",
+     "name": "monthly_profit",
+     "optional": true,
+     "type": "long"
     }
    ],
    "returns": "wallet.Card",
-   "tl": "wallet.card#8ed043b1 flags:# stickers:flags.0?Vector<wallet.CardSticker> bg_nft_item:flags.1?wallet.NftItem address:string balance:long = wallet.Card"
+   "tl": "wallet.card#20876ce1 flags:# stickers:flags.0?Vector<wallet.CardSticker> bg_nft_item:flags.1?wallet.NftItem address:string balance:long staked_balance:flags.2?long monthly_profit:flags.3?long = wallet.Card"
   },
   {
    "id": "f3010cba",
@@ -50983,7 +52109,7 @@
    "tl": "walletStakingActionWithdrawPending#34e46ca8 = WalletStakingAction"
   },
   {
-   "id": "77f36bf3",
+   "id": "d90a0d4a",
    "kind": "constructor",
    "name": "walletStakingInfo",
    "params": [
@@ -51033,10 +52159,28 @@
      "name": "round_closes_at",
      "optional": false,
      "type": "int"
+    },
+    {
+     "flag": "flags.2",
+     "name": "daily_profit",
+     "optional": true,
+     "type": "long"
+    },
+    {
+     "flag": "flags.3",
+     "name": "monthly_profit",
+     "optional": true,
+     "type": "long"
+    },
+    {
+     "flag": "flags.4",
+     "name": "earned_total",
+     "optional": true,
+     "type": "long"
     }
    ],
    "returns": "wallet.StakingInfo",
-   "tl": "walletStakingInfo#77f36bf3 flags:# halted:flags.0?true deposits_closed:flags.1?true apr:double staked:long available:long pending_ton:long round_closes_at:int = wallet.StakingInfo"
+   "tl": "walletStakingInfo#d90a0d4a flags:# halted:flags.0?true deposits_closed:flags.1?true apr:double staked:long available:long pending_ton:long round_closes_at:int daily_profit:flags.2?long monthly_profit:flags.3?long earned_total:flags.4?long = wallet.StakingInfo"
   },
   {
    "id": "3ea23faf",
@@ -52301,7 +53445,7 @@
    "tl": "account.confirmPhone#5f2178c3 phone_code_hash:string phone_code:string = Bool"
   },
   {
-   "id": "6dbb3e3e",
+   "id": "5a552844",
    "kind": "function",
    "name": "account.confirmSimBind",
    "params": [
@@ -52327,10 +53471,37 @@
      "name": "sim",
      "optional": true,
      "type": "InputSimInfo"
+    },
+    {
+     "flag": "flags.1",
+     "name": "status",
+     "optional": true,
+     "type": "InputSimStatus"
     }
    ],
    "returns": "Updates",
-   "tl": "account.confirmSimBind#6dbb3e3e flags:# phone_code_hash:string phone_code:string sim:flags.0?InputSimInfo = Updates"
+   "tl": "account.confirmSimBind#5a552844 flags:# phone_code_hash:string phone_code:string sim:flags.0?InputSimInfo status:flags.1?InputSimStatus = Updates"
+  },
+  {
+   "id": "7ae5536d",
+   "kind": "function",
+   "name": "account.confirmSimBindNative",
+   "params": [
+    {
+     "flag": null,
+     "name": "nonce",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "status",
+     "optional": false,
+     "type": "InputSimStatus"
+    }
+   ],
+   "returns": "Updates",
+   "tl": "account.confirmSimBindNative#7ae5536d nonce:string status:InputSimStatus = Updates"
   },
   {
    "id": "f5e5a683",
@@ -53472,6 +54643,21 @@
    "tl": "account.reportSimState#3e968b8 flags:# sim_present:flags.0?true sim_changed:flags.1?true sim:flags.2?InputSimInfo = Updates"
   },
   {
+   "id": "22875ffe",
+   "kind": "function",
+   "name": "account.reportSimStatus",
+   "params": [
+    {
+     "flag": null,
+     "name": "status",
+     "optional": false,
+     "type": "InputSimStatus"
+    }
+   ],
+   "returns": "Updates",
+   "tl": "account.reportSimStatus#22875ffe status:InputSimStatus = Updates"
+  },
+  {
    "id": "8fc93f87",
    "kind": "function",
    "name": "account.requestSimBind",
@@ -53485,6 +54671,14 @@
    ],
    "returns": "auth.SentCode",
    "tl": "account.requestSimBind#8fc93f87 settings:CodeSettings = auth.SentCode"
+  },
+  {
+   "id": "508ffc04",
+   "kind": "function",
+   "name": "account.requestSimBindNative",
+   "params": [],
+   "returns": "account.SimBindNonce",
+   "tl": "account.requestSimBindNative#508ffc04 = account.SimBindNonce"
   },
   {
    "id": "e4c9dede",
@@ -54713,6 +55907,148 @@
    "tl": "account.verifyPhone#4dd3a7f6 phone_number:string phone_code_hash:string phone_code:string = Bool"
   },
   {
+   "id": "ff2471ec",
+   "kind": "function",
+   "name": "agent.connect",
+   "params": [
+    {
+     "flag": null,
+     "name": "provider",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "key",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "agent.Settings",
+   "tl": "agent.connect#ff2471ec provider:string key:string = agent.Settings"
+  },
+  {
+   "id": "9abcf719",
+   "kind": "function",
+   "name": "agent.disconnect",
+   "params": [
+    {
+     "flag": null,
+     "name": "provider",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "agent.Settings",
+   "tl": "agent.disconnect#9abcf719 provider:string = agent.Settings"
+  },
+  {
+   "id": "e8d52912",
+   "kind": "function",
+   "name": "agent.getModels",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": null,
+     "name": "provider",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": "flags.0",
+     "name": "query",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": "flags.1",
+     "name": "offset",
+     "optional": true,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "limit",
+     "optional": false,
+     "type": "int"
+    }
+   ],
+   "returns": "agent.Models",
+   "tl": "agent.getModels#e8d52912 flags:# provider:string query:flags.0?string offset:flags.1?string limit:int = agent.Models"
+  },
+  {
+   "id": "ce0e7413",
+   "kind": "function",
+   "name": "agent.getProviders",
+   "params": [
+    {
+     "flag": null,
+     "name": "hash",
+     "optional": false,
+     "type": "long"
+    }
+   ],
+   "returns": "agent.Providers",
+   "tl": "agent.getProviders#ce0e7413 hash:long = agent.Providers"
+  },
+  {
+   "id": "fb0f9757",
+   "kind": "function",
+   "name": "agent.getSettings",
+   "params": [],
+   "returns": "agent.Settings",
+   "tl": "agent.getSettings#fb0f9757 = agent.Settings"
+  },
+  {
+   "id": "bcb25188",
+   "kind": "function",
+   "name": "agent.setActiveProvider",
+   "params": [
+    {
+     "flag": null,
+     "name": "provider",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "agent.Settings",
+   "tl": "agent.setActiveProvider#bcb25188 provider:string = agent.Settings"
+  },
+  {
+   "id": "78f1d2c7",
+   "kind": "function",
+   "name": "agent.setEffort",
+   "params": [
+    {
+     "flag": null,
+     "name": "effort",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "agent.Settings",
+   "tl": "agent.setEffort#78f1d2c7 effort:string = agent.Settings"
+  },
+  {
+   "id": "217e5447",
+   "kind": "function",
+   "name": "agent.setModel",
+   "params": [
+    {
+     "flag": null,
+     "name": "model",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "agent.Settings",
+   "tl": "agent.setModel#217e5447 model:string = agent.Settings"
+  },
+  {
    "id": "4aa83913",
    "kind": "function",
    "name": "aicompose.createTone",
@@ -55551,6 +56887,12 @@
      "type": "#"
     },
     {
+     "flag": "flags.2",
+     "name": "auto_code_entry",
+     "optional": true,
+     "type": "true"
+    },
+    {
      "flag": null,
      "name": "phone_number",
      "optional": false,
@@ -55576,7 +56918,7 @@
     }
    ],
    "returns": "auth.Authorization",
-   "tl": "auth.signIn#8d52a951 flags:# phone_number:string phone_code_hash:string phone_code:flags.0?string email_verification:flags.1?EmailVerification = auth.Authorization"
+   "tl": "auth.signIn#8d52a951 flags:# auto_code_entry:flags.2?true phone_number:string phone_code_hash:string phone_code:flags.0?string email_verification:flags.1?EmailVerification = auth.Authorization"
   },
   {
    "id": "aac7b717",
@@ -55591,6 +56933,12 @@
     {
      "flag": "flags.0",
      "name": "no_joined_notifications",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.1",
+     "name": "auto_code_entry",
      "optional": true,
      "type": "true"
     },
@@ -55620,7 +56968,7 @@
     }
    ],
    "returns": "auth.Authorization",
-   "tl": "auth.signUp#aac7b717 flags:# no_joined_notifications:flags.0?true phone_number:string phone_code_hash:string first_name:string last_name:string = auth.Authorization"
+   "tl": "auth.signUp#aac7b717 flags:# no_joined_notifications:flags.0?true auto_code_entry:flags.1?true phone_number:string phone_code_hash:string first_name:string last_name:string = auth.Authorization"
   },
   {
    "id": "17aeb75a",
@@ -56415,7 +57763,7 @@
    "tl": "bots.setBotGroupDefaultAdminRights#925ec9ea admin_rights:ChatAdminRights = Bool"
   },
   {
-   "id": "10cf3123",
+   "id": "b8dc973e",
    "kind": "function",
    "name": "bots.setBotInfo",
    "params": [
@@ -56453,10 +57801,22 @@
      "name": "description",
      "optional": true,
      "type": "string"
+    },
+    {
+     "flag": "flags.4",
+     "name": "description_photo",
+     "optional": true,
+     "type": "InputPhoto"
+    },
+    {
+     "flag": "flags.5",
+     "name": "description_document",
+     "optional": true,
+     "type": "InputDocument"
     }
    ],
    "returns": "Bool",
-   "tl": "bots.setBotInfo#10cf3123 flags:# bot:flags.2?InputUser lang_code:string name:flags.3?string about:flags.0?string description:flags.1?string = Bool"
+   "tl": "bots.setBotInfo#b8dc973e flags:# bot:flags.2?InputUser lang_code:string name:flags.3?string about:flags.0?string description:flags.1?string description_photo:flags.4?InputPhoto description_document:flags.5?InputDocument = Bool"
   },
   {
    "id": "4504d54f",
@@ -58767,7 +60127,7 @@
    "tl": "contacts.addContact#d9ba2e54 flags:# add_phone_privacy_exception:flags.0?true id:InputUser first_name:string last_name:string phone:string note:flags.1?TextWithEntities = Updates"
   },
   {
-   "id": "2e2e8734",
+   "id": "74cf44fe",
    "kind": "function",
    "name": "contacts.block",
    "params": [
@@ -58783,6 +60143,12 @@
      "type": "true"
     },
     {
+     "flag": "flags.1",
+     "name": "until_date",
+     "optional": true,
+     "type": "int"
+    },
+    {
      "flag": null,
      "name": "id",
      "optional": false,
@@ -58790,7 +60156,7 @@
     }
    ],
    "returns": "Bool",
-   "tl": "contacts.block#2e2e8734 flags:# my_stories_from:flags.0?true id:InputPeer = Bool"
+   "tl": "contacts.block#74cf44fe flags:# my_stories_from:flags.0?true until_date:flags.1?int id:InputPeer = Bool"
   },
   {
    "id": "29a8962c",
@@ -59456,7 +60822,7 @@
    "tl": "ephemeral.deleteWelcomeMessage#e882a9e1 peer:InputPeer id:int = Bool"
   },
   {
-   "id": "cf9c725b",
+   "id": "22bae135",
    "kind": "function",
    "name": "ephemeral.editMessage",
    "params": [
@@ -59474,6 +60840,12 @@
     {
      "flag": "flags.6",
      "name": "welcome",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": "flags.8",
+     "name": "transcribed",
      "optional": true,
      "type": "true"
     },
@@ -59502,6 +60874,12 @@
      "type": "string"
     },
     {
+     "flag": "flags.9",
+     "name": "transcription_timestamps",
+     "optional": true,
+     "type": "Vector<TranscriptionTimestamp>"
+    },
+    {
      "flag": "flags.3",
      "name": "media",
      "optional": true,
@@ -59527,7 +60905,7 @@
     }
    ],
    "returns": "Updates",
-   "tl": "ephemeral.editMessage#cf9c725b flags:# invert_media:flags.5?true welcome:flags.6?true peer:flags.7?InputPeer receiver_id:InputUser id:int message:flags.0?string media:flags.3?InputMedia entities:flags.1?Vector<MessageEntity> reply_markup:flags.2?ReplyMarkup rich_message:flags.4?InputRichMessage = Updates"
+   "tl": "ephemeral.editMessage#22bae135 flags:# invert_media:flags.5?true welcome:flags.6?true transcribed:flags.8?true peer:flags.7?InputPeer receiver_id:InputUser id:int message:flags.0?string transcription_timestamps:flags.9?Vector<TranscriptionTimestamp> media:flags.3?InputMedia entities:flags.1?Vector<MessageEntity> reply_markup:flags.2?ReplyMarkup rich_message:flags.4?InputRichMessage = Updates"
   },
   {
    "id": "3fa464c8",
@@ -59616,7 +60994,7 @@
    "tl": "ephemeral.reportMessage#8704f2bf peer:InputPeer id:int option:bytes message:string = ReportResult"
   },
   {
-   "id": "ba8d5f35",
+   "id": "f3d2c453",
    "kind": "function",
    "name": "ephemeral.sendMessage",
    "params": [
@@ -59650,6 +61028,12 @@
      "type": "true"
     },
     {
+     "flag": "flags.11",
+     "name": "transcribed",
+     "optional": true,
+     "type": "true"
+    },
+    {
      "flag": "flags.8",
      "name": "peer",
      "optional": true,
@@ -59672,6 +61056,12 @@
      "name": "message",
      "optional": false,
      "type": "string"
+    },
+    {
+     "flag": "flags.12",
+     "name": "transcription_timestamps",
+     "optional": true,
+     "type": "Vector<TranscriptionTimestamp>"
     },
     {
      "flag": "flags.1",
@@ -59711,7 +61101,7 @@
     }
    ],
    "returns": "Updates",
-   "tl": "ephemeral.sendMessage#ba8d5f35 flags:# invert_media:flags.6?true welcome:flags.7?true anchor:flags.9?true noforwards:flags.10?true peer:flags.8?InputPeer receiver_id:InputUser query_id:flags.0?long message:string entities:flags.1?Vector<MessageEntity> media:flags.2?InputMedia reply_markup:flags.3?ReplyMarkup rich_message:flags.4?InputRichMessage random_id:long reply_to:flags.5?InputReplyTo = Updates"
+   "tl": "ephemeral.sendMessage#f3d2c453 flags:# invert_media:flags.6?true welcome:flags.7?true anchor:flags.9?true noforwards:flags.10?true transcribed:flags.11?true peer:flags.8?InputPeer receiver_id:InputUser query_id:flags.0?long message:string transcription_timestamps:flags.12?Vector<TranscriptionTimestamp> entities:flags.1?Vector<MessageEntity> media:flags.2?InputMedia reply_markup:flags.3?ReplyMarkup rich_message:flags.4?InputRichMessage random_id:long reply_to:flags.5?InputReplyTo = Updates"
   },
   {
    "id": "4d70175c",
@@ -60078,6 +61468,32 @@
    ],
    "returns": "Updates",
    "tl": "folders.editPeerFolders#6847d0ab folder_peers:Vector<InputFolderPeer> = Updates"
+  },
+  {
+   "id": "62c97de4",
+   "kind": "function",
+   "name": "fragment.assignUsername",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "peer",
+     "optional": true,
+     "type": "InputPeer"
+    },
+    {
+     "flag": null,
+     "name": "username",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "fragment.AssignUsernameResult",
+   "tl": "fragment.assignUsername#62c97de4 flags:# peer:flags.0?InputPeer username:string = fragment.AssignUsernameResult"
   },
   {
    "id": "be1e85ba",
@@ -62075,7 +63491,7 @@
    "tl": "messages.editForumTopic#cecc1134 flags:# peer:InputPeer topic_id:int title:flags.0?string icon_emoji_id:flags.1?long closed:flags.2?Bool hidden:flags.3?Bool = Updates"
   },
   {
-   "id": "a423bb51",
+   "id": "33908b3e",
    "kind": "function",
    "name": "messages.editInlineBotMessage",
    "params": [
@@ -62097,6 +63513,12 @@
      "type": "true"
     },
     {
+     "flag": "flags.24",
+     "name": "transcribed",
+     "optional": true,
+     "type": "true"
+    },
+    {
      "flag": null,
      "name": "id",
      "optional": false,
@@ -62107,6 +63529,12 @@
      "name": "message",
      "optional": true,
      "type": "string"
+    },
+    {
+     "flag": "flags.25",
+     "name": "transcription_timestamps",
+     "optional": true,
+     "type": "Vector<TranscriptionTimestamp>"
     },
     {
      "flag": "flags.14",
@@ -62134,7 +63562,7 @@
     }
    ],
    "returns": "Bool",
-   "tl": "messages.editInlineBotMessage#a423bb51 flags:# no_webpage:flags.1?true invert_media:flags.16?true id:InputBotInlineMessageID message:flags.11?string media:flags.14?InputMedia reply_markup:flags.2?ReplyMarkup entities:flags.3?Vector<MessageEntity> rich_message:flags.23?InputRichMessage = Bool"
+   "tl": "messages.editInlineBotMessage#33908b3e flags:# no_webpage:flags.1?true invert_media:flags.16?true transcribed:flags.24?true id:InputBotInlineMessageID message:flags.11?string transcription_timestamps:flags.25?Vector<TranscriptionTimestamp> media:flags.14?InputMedia reply_markup:flags.2?ReplyMarkup entities:flags.3?Vector<MessageEntity> rich_message:flags.23?InputRichMessage = Bool"
   },
   {
    "id": "6396ce2b",
@@ -62169,7 +63597,7 @@
    "tl": "messages.editInlineBotMessageWidgetData#6396ce2b flags:# id:InputBotInlineMessageID public_data:flags.0?string chat_data:flags.1?string = Bool"
   },
   {
-   "id": "b106e66c",
+   "id": "56a3cbbd",
    "kind": "function",
    "name": "messages.editMessage",
    "params": [
@@ -62191,6 +63619,12 @@
      "type": "true"
     },
     {
+     "flag": "flags.24",
+     "name": "transcribed",
+     "optional": true,
+     "type": "true"
+    },
+    {
      "flag": null,
      "name": "peer",
      "optional": false,
@@ -62207,6 +63641,12 @@
      "name": "message",
      "optional": true,
      "type": "string"
+    },
+    {
+     "flag": "flags.25",
+     "name": "transcription_timestamps",
+     "optional": true,
+     "type": "Vector<TranscriptionTimestamp>"
     },
     {
      "flag": "flags.14",
@@ -62252,7 +63692,7 @@
     }
    ],
    "returns": "Updates",
-   "tl": "messages.editMessage#b106e66c flags:# no_webpage:flags.1?true invert_media:flags.16?true peer:InputPeer id:int message:flags.11?string media:flags.14?InputMedia reply_markup:flags.2?ReplyMarkup entities:flags.3?Vector<MessageEntity> schedule_date:flags.15?int schedule_repeat_period:flags.18?int quick_reply_shortcut_id:flags.17?int rich_message:flags.23?InputRichMessage = Updates"
+   "tl": "messages.editMessage#56a3cbbd flags:# no_webpage:flags.1?true invert_media:flags.16?true transcribed:flags.24?true peer:InputPeer id:int message:flags.11?string transcription_timestamps:flags.25?Vector<TranscriptionTimestamp> media:flags.14?InputMedia reply_markup:flags.2?ReplyMarkup entities:flags.3?Vector<MessageEntity> schedule_date:flags.15?int schedule_repeat_period:flags.18?int quick_reply_shortcut_id:flags.17?int rich_message:flags.23?InputRichMessage = Updates"
   },
   {
    "id": "f624bc1e",
@@ -67153,7 +68593,7 @@
    "tl": "messages.sendInlineBotResult#c0cf7646 flags:# silent:flags.5?true background:flags.6?true clear_draft:flags.7?true hide_via:flags.11?true peer:InputPeer reply_to:flags.0?InputReplyTo random_id:long query_id:long id:string schedule_date:flags.10?int send_as:flags.13?InputPeer quick_reply_shortcut:flags.17?InputQuickReplyShortcut allow_paid_stars:flags.21?long = Updates"
   },
   {
-   "id": "0330e77f",
+   "id": "57af76ca",
    "kind": "function",
    "name": "messages.sendMedia",
    "params": [
@@ -67205,6 +68645,12 @@
      "type": "true"
     },
     {
+     "flag": "flags.25",
+     "name": "transcribed",
+     "optional": true,
+     "type": "true"
+    },
+    {
      "flag": null,
      "name": "peer",
      "optional": false,
@@ -67227,6 +68673,12 @@
      "name": "message",
      "optional": false,
      "type": "string"
+    },
+    {
+     "flag": "flags.26",
+     "name": "transcription_timestamps",
+     "optional": true,
+     "type": "Vector<TranscriptionTimestamp>"
     },
     {
      "flag": null,
@@ -67290,7 +68742,7 @@
     }
    ],
    "returns": "Updates",
-   "tl": "messages.sendMedia#330e77f flags:# silent:flags.5?true background:flags.6?true clear_draft:flags.7?true noforwards:flags.14?true update_stickersets_order:flags.15?true invert_media:flags.16?true allow_paid_floodskip:flags.19?true peer:InputPeer reply_to:flags.0?InputReplyTo media:InputMedia message:string random_id:long reply_markup:flags.2?ReplyMarkup entities:flags.3?Vector<MessageEntity> schedule_date:flags.10?int schedule_repeat_period:flags.24?int send_as:flags.13?InputPeer quick_reply_shortcut:flags.17?InputQuickReplyShortcut effect:flags.18?long allow_paid_stars:flags.21?long suggested_post:flags.22?SuggestedPost = Updates"
+   "tl": "messages.sendMedia#57af76ca flags:# silent:flags.5?true background:flags.6?true clear_draft:flags.7?true noforwards:flags.14?true update_stickersets_order:flags.15?true invert_media:flags.16?true allow_paid_floodskip:flags.19?true transcribed:flags.25?true peer:InputPeer reply_to:flags.0?InputReplyTo media:InputMedia message:string transcription_timestamps:flags.26?Vector<TranscriptionTimestamp> random_id:long reply_markup:flags.2?ReplyMarkup entities:flags.3?Vector<MessageEntity> schedule_date:flags.10?int schedule_repeat_period:flags.24?int send_as:flags.13?InputPeer quick_reply_shortcut:flags.17?InputQuickReplyShortcut effect:flags.18?long allow_paid_stars:flags.21?long suggested_post:flags.22?SuggestedPost = Updates"
   },
   {
    "id": "fef48f62",
@@ -68765,7 +70217,7 @@
    "tl": "messages.transcribeAudioFile#72d2ef7 file:InputFile = messages.TranscribedAudio"
   },
   {
-   "id": "1a542004",
+   "id": "0fa72139",
    "kind": "function",
    "name": "messages.translateRichMessage",
    "params": [
@@ -68803,13 +70255,19 @@
      "name": "tone",
      "optional": true,
      "type": "string"
+    },
+    {
+     "flag": "flags.3",
+     "name": "ref",
+     "optional": true,
+     "type": "string"
     }
    ],
    "returns": "messages.TranslatedRichMessage",
-   "tl": "messages.translateRichMessage#1a542004 flags:# peer:flags.0?InputPeer id:flags.0?Vector<int> text:flags.1?Vector<InputRichMessage> to_lang:string tone:flags.2?string = messages.TranslatedRichMessage"
+   "tl": "messages.translateRichMessage#fa72139 flags:# peer:flags.0?InputPeer id:flags.0?Vector<int> text:flags.1?Vector<InputRichMessage> to_lang:string tone:flags.2?string ref:flags.3?string = messages.TranslatedRichMessage"
   },
   {
-   "id": "a5eec345",
+   "id": "f635d2ef",
    "kind": "function",
    "name": "messages.translateText",
    "params": [
@@ -68847,10 +70305,16 @@
      "name": "tone",
      "optional": true,
      "type": "string"
+    },
+    {
+     "flag": "flags.3",
+     "name": "ref",
+     "optional": true,
+     "type": "string"
     }
    ],
    "returns": "messages.TranslatedText",
-   "tl": "messages.translateText#a5eec345 flags:# peer:flags.0?InputPeer id:flags.0?Vector<int> text:flags.1?Vector<TextWithEntities> to_lang:string tone:flags.2?string = messages.TranslatedText"
+   "tl": "messages.translateText#f635d2ef flags:# peer:flags.0?InputPeer id:flags.0?Vector<int> text:flags.1?Vector<TextWithEntities> to_lang:string tone:flags.2?string ref:flags.3?string = messages.TranslatedText"
   },
   {
    "id": "f96e55de",
@@ -70876,6 +72340,56 @@
    ],
    "returns": "payments.UniqueStarGiftValueInfo",
    "tl": "payments.getUniqueStarGiftValueInfo#4365af6b slug:string = payments.UniqueStarGiftValueInfo"
+  },
+  {
+   "id": "fb9efc85",
+   "kind": "function",
+   "name": "payments.getUnlistedStarGifts",
+   "params": [
+    {
+     "computed": true,
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "flag": "flags.0",
+     "name": "offerable",
+     "optional": true,
+     "type": "true"
+    },
+    {
+     "flag": null,
+     "name": "gift_ids",
+     "optional": false,
+     "type": "Vector<long>"
+    },
+    {
+     "flag": "flags.1",
+     "name": "attributes",
+     "optional": true,
+     "type": "Vector<StarGiftAttributeId>"
+    },
+    {
+     "flag": "flags.2",
+     "name": "gift_num",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "flag": null,
+     "name": "offset",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "flag": null,
+     "name": "limit",
+     "optional": false,
+     "type": "int"
+    }
+   ],
+   "returns": "payments.UnlistedStarGifts",
+   "tl": "payments.getUnlistedStarGifts#fb9efc85 flags:# offerable:flags.0?true gift_ids:Vector<long> attributes:flags.1?Vector<StarGiftAttributeId> gift_num:flags.2?int offset:string limit:int = payments.UnlistedStarGifts"
   },
   {
    "id": "5ff58f20",
@@ -75776,7 +77290,7 @@
    "tl": "wallet.unstake#f46f432c flags:# withdraw_all:flags.0?true amount:long = wallet.StakingPrepared"
   }
  ],
- "layer": 237,
+ "layer": 239,
  "types": {
   "AccountDaysTTL": [
    "accountDaysTTL"
@@ -76659,8 +78173,17 @@
   "InputSimBindDiagnosticSubscription": [
    "inputSimBindDiagnosticSubscription"
   ],
+  "InputSimEnvironment": [
+   "inputSimEnvironment"
+  ],
   "InputSimInfo": [
    "inputSimInfo"
+  ],
+  "InputSimSlot": [
+   "inputSimSlot"
+  ],
+  "InputSimStatus": [
+   "inputSimStatus"
   ],
   "InputSingleMedia": [
    "inputSingleMedia"
@@ -77308,6 +78831,9 @@
   "RecentStory": [
    "recentStory"
   ],
+  "Rect": [
+   "rect"
+  ],
   "ReplyMarkup": [
    "replyInlineMarkup",
    "replyKeyboardForceReply",
@@ -77512,6 +79038,19 @@
   ],
   "ShippingOption": [
    "shippingOption"
+  ],
+  "SimBindPrompt": [
+   "simBindPromptBind",
+   "simBindPromptPermission",
+   "simBindPromptWarning"
+  ],
+  "SimMatchStatus": [
+   "simMatchStatusMatched",
+   "simMatchStatusNoNumberOnSim",
+   "simMatchStatusNoPermission",
+   "simMatchStatusNumberMismatch",
+   "simMatchStatusSimMissing",
+   "simMatchStatusUnsupported"
   ],
   "SmsJob": [
    "smsJob"
@@ -77746,10 +79285,14 @@
   "TranscriptionModel": [
    "transcriptionModel"
   ],
+  "TranscriptionTimestamp": [
+   "transcriptionTimestamp"
+  ],
   "True": [
    "true"
   ],
   "Update": [
+   "updateAgentSettings",
    "updateAiComposeTones",
    "updateAttachMenuBots",
    "updateAutoSaveSettings",
@@ -77806,6 +79349,7 @@
    "updateDeleteEphemeralMessages",
    "updateDeleteGroupCallMessages",
    "updateDeleteMessages",
+   "updateDeleteMessagesUpTo",
    "updateDeleteQuickReply",
    "updateDeleteQuickReplyMessages",
    "updateDeleteScheduledMessages",
@@ -77971,6 +79515,28 @@
   ],
   "Username": [
    "username"
+  ],
+  "VideoMessageDisplayMetadata": [
+   "videoMessageDisplayMetadata"
+  ],
+  "VideoMessageMappedTrack": [
+   "videoMessageMappedTrack"
+  ],
+  "VideoMessageShape": [
+   "videoMessageShapeCircle",
+   "videoMessageShapeHeart",
+   "videoMessageShapeHexagon",
+   "videoMessageShapeSquircle"
+  ],
+  "VideoMessageTrackEvent": [
+   "videoMessageTrackEvent"
+  ],
+  "VideoMessageTrackEventData": [
+   "videoMessageTrackEventDataLayout",
+   "videoMessageTrackEventDataPipCorner",
+   "videoMessageTrackEventDataPipMove",
+   "videoMessageTrackEventDataShape",
+   "videoMessageTrackEventDataTrackMap"
   ],
   "VideoSize": [
    "videoSize",
@@ -78141,6 +79707,9 @@
   "account.SimBindChallenge": [
    "account.simBindChallenge"
   ],
+  "account.SimBindNonce": [
+   "account.simBindNonce"
+  ],
   "account.SimBindState": [
    "account.simBindState"
   ],
@@ -78164,6 +79733,25 @@
   "account.WebBrowserSettings": [
    "account.webBrowserSettings",
    "account.webBrowserSettingsNotModified"
+  ],
+  "agent.Model": [
+   "agentModel"
+  ],
+  "agent.Models": [
+   "agent.models"
+  ],
+  "agent.Provider": [
+   "agentProvider"
+  ],
+  "agent.ProviderKey": [
+   "agent.providerKey"
+  ],
+  "agent.Providers": [
+   "agent.providers",
+   "agent.providersNotModified"
+  ],
+  "agent.Settings": [
+   "agent.settings"
   ],
   "aicompose.Tones": [
    "aicompose.tones",
@@ -78325,6 +79913,10 @@
   ],
   "feed.InterestCategory": [
    "feed.interestCategory"
+  ],
+  "fragment.AssignUsernameResult": [
+   "fragment.assignUsernameResultAssigned",
+   "fragment.assignUsernameResultWallet"
   ],
   "fragment.CollectibleInfo": [
    "fragment.collectibleInfo"
@@ -78743,6 +80335,9 @@
   ],
   "payments.UniqueStarGiftValueInfo": [
    "payments.uniqueStarGiftValueInfo"
+  ],
+  "payments.UnlistedStarGifts": [
+   "payments.unlistedStarGifts"
   ],
   "payments.ValidatedRequestedInfo": [
    "payments.validatedRequestedInfo"
